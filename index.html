@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Priyansu Chhotaray - Portfolio</title>
-<meta name="description" content="Priyansu Chhotaray — Entry-Level Web Developer, BCA graduate and MCA student at ITER, Siksha ‘O’ Anusandhan University."/>
+<meta name="description" content="Priyansu Chhotaray — Entry-Level Web Developer in Bhubaneswar, Odisha. BCA graduate and first-semester MCA student at ITER, SOA University."/>
 
 <!-- Fonts (must load before Tailwind) -->
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -141,6 +141,31 @@ tailwind.config = {
     opacity: 1;
     transform: none;
   }
+
+  @media print {
+    @page { margin: 14mm; }
+    body, main, section, footer, article, div {
+      color: #111 !important;
+      background: #fff !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
+    #preloader, .custom-cursor, #particles-js, header, video, img, svg,
+    .connecting-line, .animate-progress, .animate-levitate {
+      display: none !important;
+    }
+    .js-enabled .reveal, .js-enabled .reveal-left {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    section { min-height: 0 !important; padding: 1.25rem 0 !important; }
+    h1, h2, h3, p, a, span, time { color: #111 !important; }
+    a { text-decoration: none !important; }
+    .border, [class*="border-"] { border-color: #bbb !important; }
+    .text-muted-foreground, [class*="text-white/"] { color: #444 !important; }
+    .hero-actions { display: none !important; }
+    article, .timeline > div { break-inside: avoid; }
+  }
 </style>
 <script>document.documentElement.classList.add('js-enabled');</script>
 </head>
@@ -242,7 +267,7 @@ tailwind.config = {
     <div class="lg:max-w-[55%]">
       <div class="mb-8 reveal" style="transition-delay:200ms">
         <span class="inline-flex items-center gap-3 text-sm font-mono text-white/60">
-          <span class="w-8 h-px bg-white/30"></span>Entry-Level Web Developer · MCA @ ITER (SOA)
+          <span class="w-8 h-px bg-white/30"></span>Entry-Level Web Developer · MCA @ ITER (SOA) · BCA Graduate
         </span>
       </div>
       <div class="mb-12">
@@ -254,6 +279,23 @@ tailwind.config = {
             </span>
           </span>
         </h1>
+      </div>
+      <div class="hero-details reveal" style="transition-delay:600ms">
+        <p class="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm text-white/75">
+          <span class="h-2 w-2 rounded-full bg-accent"></span>
+          Open to Opportunities · Bhubaneswar, Odisha, India
+        </p>
+        <p class="max-w-2xl text-base leading-relaxed text-white/70">
+          BCA graduate and first-semester MCA student at ITER, Siksha ‘O’ Anusandhan University.
+          Building interactive React.js web experiences with Python and SQL, backed by strengths
+          in IT support and network troubleshooting.
+        </p>
+        <div class="hero-actions mt-6 flex flex-wrap items-center gap-3">
+          <a class="rounded-full bg-white px-5 py-3 text-sm font-medium text-black transition hover:bg-white/85" href="mailto:ommpriyansu1@gmail.com">Email Me</a>
+          <a class="rounded-full border border-white/30 px-5 py-3 text-sm text-white transition hover:bg-white/10" href="https://github.com/ommpriyansu1-gif" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="rounded-full border border-white/30 px-5 py-3 text-sm text-white transition hover:bg-white/10" href="https://www.linkedin.com/in/priyansu-chhotaray" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <button class="rounded-full border border-white/30 px-5 py-3 text-sm text-white transition hover:bg-white/10" type="button" onclick="window.print()">View / Print Resume</button>
+        </div>
       </div>
     </div>
   </div>
@@ -292,7 +334,7 @@ tailwind.config = {
           <h2 class="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] reveal">Motivated<br/><span class="text-muted-foreground">learner.</span></h2>
         </div>
         <div class="lg:col-span-5 lg:pb-4">
-          <p class="text-xl text-muted-foreground leading-relaxed reveal" style="transition-delay:200ms">BCA graduate and first-semester MCA student at ITER, Siksha ‘O’ Anusandhan University, Bhubaneswar. I build interactive React.js web experiences and approach technical problems through structured, hands-on troubleshooting.</p>
+          <p class="text-xl text-muted-foreground leading-relaxed reveal" style="transition-delay:200ms">MCA first-semester student at ITER, Siksha ‘O’ Anusandhan University and BCA graduate based in Bhubaneswar. I build interactive React.js web experiences and approach technical problems through structured, hands-on troubleshooting.</p>
         </div>
       </div>
     </div>
@@ -304,8 +346,12 @@ tailwind.config = {
           <div class="relative z-10">
             <span class="font-mono text-sm text-muted-foreground">01</span>
             <h3 class="text-3xl lg:text-4xl font-display mt-4 mb-6 group-hover:translate-x-2 transition-transform duration-500">Currently seeking</h3>
-            <p class="text-lg text-muted-foreground leading-relaxed max-w-md mb-8">Remote web development internships and entry-level full-stack roles. Also open to remote IT support, network troubleshooting and freelance interactive React.js projects.</p>
-            <p class="text-lg text-muted-foreground leading-relaxed max-w-md">I work with React.js, Python, SQL, C++, and HTML5, building practical skills in web development and IT support through hands-on learning.</p>
+            <div class="mb-8 max-w-md space-y-4 text-lg leading-relaxed text-muted-foreground">
+              <p><strong class="text-white">Primary:</strong> Remote web development internships and entry-level full-stack / web development roles.</p>
+              <p><strong class="text-white">Supporting:</strong> Remote IT support, work-from-home technical support, and network troubleshooting.</p>
+              <p><strong class="text-white">Freelance:</strong> Interactive, responsive React.js web projects.</p>
+            </div>
+            <p class="text-lg text-muted-foreground leading-relaxed max-w-md">I work with React.js, Python, SQL, C++, and HTML5 across responsive web UI, data work, and structured troubleshooting. My hands-on experience includes interactive 3D-animated React portfolio deployments on Vercel, the Tata GenAI Powered Data Analytics virtual job simulation, and HTML and Python certifications.</p>
           </div>
         </div>
         <div class="hidden lg:block relative w-[42%] shrink-0 overflow-hidden cursor-pointer" data-tilt data-tilt-glare data-tilt-max-glare="0.4" data-tilt-scale="1.02" data-tilt-max="10">
@@ -353,7 +399,13 @@ tailwind.config = {
         </div>
         <h3 class="text-3xl lg:text-4xl font-display mb-2">Personal React.js Portfolio Projects</h3>
         <span class="text-xl text-white/40 font-display block mb-6">Independent projects · Vercel deployment</span>
-        <p class="text-white/60 leading-relaxed">Built and deployed responsive, interactive 3D-animated portfolio websites using React.js and HTML5. Developed interactive components and refined the experience through implementation and iteration.</p>
+        <p class="text-white/60 leading-relaxed">Built and deployed interactive React.js portfolio websites presenting project work through responsive, 3D-animated interfaces. Developed and refined interactive components through implementation and iteration, using React.js and HTML5 to create a polished portfolio experience.</p>
+        <div class="mt-6 flex flex-wrap gap-2" aria-label="Project technologies">
+          <span class="border border-white/20 px-3 py-1 text-xs text-white/70">React.js</span>
+          <span class="border border-white/20 px-3 py-1 text-xs text-white/70">HTML5</span>
+          <span class="border border-white/20 px-3 py-1 text-xs text-white/70">3D Animation</span>
+          <span class="border border-white/20 px-3 py-1 text-xs text-white/70">Vercel</span>
+        </div>
         <a class="inline-block mt-6 text-accent underline underline-offset-4" href="https://github.com/ommpriyansu1-gif" target="_blank" rel="noopener noreferrer">View code on GitHub</a>
         <div class="absolute bottom-0 left-0 right-0 h-1 bg-accent transition-transform duration-500 origin-left scale-x-100"></div>
       </div>
@@ -376,7 +428,7 @@ tailwind.config = {
         </div>
         <div class="flex flex-col justify-center">
           <h2 class="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] reveal" style="transition-delay:200ms">Consistent<br/><span class="text-muted-foreground">excellence.</span></h2>
-          <p class="mt-8 text-xl text-muted-foreground leading-relaxed max-w-lg reveal" style="transition-delay:300ms">Strong academic foundations from Secondary Education through to Master of Computer Applications at ITER, SOA University.</p>
+          <p class="mt-8 text-xl text-muted-foreground leading-relaxed max-w-lg reveal" style="transition-delay:300ms">Academic journey from CBSE secondary education through a Bachelor of Computer Applications at ITER, Siksha ‘O’ Anusandhan University, to a Master of Computer Applications at the same university in Bhubaneswar.</p>
         </div>
       </div>
     </div>
@@ -443,16 +495,16 @@ tailwind.config = {
           <span class="w-2 h-2 rounded-full bg-accent"></span>
           <span class="text-xs font-mono text-muted-foreground uppercase tracking-wider">current</span>
         </div>
-        <span class="font-medium block mb-1">MCA</span>
-        <span class="text-sm text-muted-foreground">ITER, Siksha ‘O’ Anusandhan University | First semester</span>
+        <span class="font-medium block mb-1">Master of Computer Applications (MCA)</span>
+        <span class="text-sm text-muted-foreground">ITER, Siksha ‘O’ Anusandhan University · Bhubaneswar | First-semester student</span>
       </div>
       <div class="p-6 border transition-all duration-300 cursor-default border-foreground/10">
         <div class="flex items-center gap-2 mb-3">
           <span class="w-2 h-2 rounded-full bg-foreground/20"></span>
           <span class="text-xs font-mono text-muted-foreground uppercase tracking-wider">completed</span>
         </div>
-        <span class="font-medium block mb-1">BCA</span>
-        <span class="text-sm text-muted-foreground">ITER, Siksha ‘O’ Anusandhan University | 2022–2025 · 7.11 CGPA</span>
+        <span class="font-medium block mb-1">Bachelor of Computer Applications (BCA)</span>
+        <span class="text-sm text-muted-foreground">Siksha ‘O’ Anusandhan University (ITER) | 2022–2025 · 7.11 CGPA</span>
       </div>
       <div class="p-6 border transition-all duration-300 cursor-default border-foreground/10">
         <div class="flex items-center gap-2 mb-3">
@@ -493,9 +545,9 @@ tailwind.config = {
     <!-- Training and certifications -->
     <div class="grid lg:grid-cols-2 gap-6">
       <article class="bg-foreground/[0.02] border border-foreground/10 p-8 lg:p-10 reveal">
-        <p class="text-sm text-muted-foreground font-mono mb-3">MoxieTEK · Jan–Jun 2026</p>
+        <p class="text-sm text-muted-foreground font-mono mb-3">MoxieTEK · 6-month mentor-guided internship · Jan–Jun 2026</p>
         <h3 class="text-3xl font-display mb-4">Data Science with AI</h3>
-        <p class="text-muted-foreground leading-relaxed">6-month mentor-guided internship · Certification</p>
+        <p class="text-muted-foreground leading-relaxed">Mentor-guided internship and certification in Data Science with AI.</p>
         <a class="inline-block mt-6 text-accent underline underline-offset-4" href="https://lnkd.in/p/dX9k6J3F" target="_blank" rel="noopener noreferrer">View certificate post</a>
       </article>
       <article class="bg-foreground/[0.02] border border-foreground/10 p-8 lg:p-10 reveal">
@@ -512,6 +564,7 @@ tailwind.config = {
       <article class="bg-foreground/[0.02] border border-foreground/10 p-8 lg:p-10 reveal">
         <p class="text-sm text-muted-foreground font-mono mb-3">Programming · Certification</p>
         <h3 class="text-3xl font-display mb-4">Python Certification</h3>
+        <p class="text-muted-foreground leading-relaxed">Programming fundamentals with Python.</p>
       </article>
     </div>
   </div>
@@ -526,7 +579,7 @@ tailwind.config = {
       <span class="w-12 h-px bg-foreground/20"></span>Technical Arsenal<span class="w-12 h-px bg-foreground/20"></span>
     </span>
     <h2 class="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] reveal" style="transition-delay:100ms">Skills in<br/><span class="text-muted-foreground">practice.</span></h2>
-    <p class="mt-8 text-xl text-muted-foreground leading-relaxed max-w-lg mx-auto reveal" style="transition-delay:200ms">Building practical skills in web development, programming and data, IT support, and network troubleshooting.</p>
+    <p class="mt-8 text-xl text-muted-foreground leading-relaxed max-w-lg mx-auto reveal" style="transition-delay:200ms">Top skills: React.js, Web Development, and Python. Building practical skills in web development, programming and data, IT support, and network troubleshooting.</p>
   </div>
 
   <!-- Connection Image -->
