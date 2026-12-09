@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Priyansu Chhotaray - Portfolio</title>
+<meta name="description" content="Priyansu Chhotaray — Entry-Level Web Developer, BCA graduate and MCA student at ITER, Siksha ‘O’ Anusandhan University."/>
+
+<!-- Fonts (must load before Tailwind) -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+
+<!-- Tailwind CDN & Libraries -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Instrument Sans', 'system-ui', 'sans-serif'],
+        display: ['Instrument Sans', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
+      },
+      colors: {
+        accent: '#eca8d6',
+      }
+    }
+  }
+}
+</script>
+
+<!-- Force font families via CSS -->
+<style>
+  body, .font-sans { font-family: 'Instrument Sans', system-ui, sans-serif !important; }
+  .font-display { font-family: 'Instrument Sans', system-ui, sans-serif !important; letter-spacing: -0.03em; font-weight: 500; }
+  .font-mono { font-family: 'JetBrains Mono', monospace !important; }
+</style>
+
+<!-- Preconnect to image CDN for faster loading -->
+<link rel="preconnect" href="https://hebbkx1anhila5yf.public.blob.vercel-storage.com"/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
+
+<style>
+  :root {
+    --background: #09090b;
+    --foreground: #fafafa;
+    --muted-foreground: #a1a1aa;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+  .text-muted-foreground { color: var(--muted-foreground); }
+  .bg-foreground\/\[0\.02\] { background: rgba(250,250,250,0.02); }
+  .bg-foreground\/\[0\.04\] { background: rgba(250,250,250,0.04); }
+  .border-foreground\/10 { border-color: rgba(250,250,250,0.1); }
+  .border-foreground\/20 { border-color: rgba(250,250,250,0.2); }
+  .border-foreground\/30 { border-color: rgba(250,250,250,0.3); }
+  .bg-foreground\/20 { background: rgba(250,250,250,0.2); }
+  .bg-foreground\/30 { background: rgba(250,250,250,0.3); }
+  .text-foreground { color: var(--foreground); }
+
+  /* Connecting line animation */
+  @keyframes drawLine {
+    0%   { stroke-dashoffset: 1000; opacity: 0; }
+    15%  { opacity: 1; }
+    70%  { opacity: 0.7; }
+    100% { stroke-dashoffset: 0; opacity: 0; }
+  }
+  .connecting-line {
+    stroke: #eca8d6;
+    stroke-width: 1.2;
+    fill: none;
+    stroke-dasharray: 1000;
+    animation: drawLine 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.5); }
+  }
+
+  @keyframes progress {
+    0% { width: 0; }
+    100% { width: 100%; }
+  }
+  .animate-progress { animation: progress 5s ease-in-out infinite; }
+
+  /* Levitation Animation */
+  @keyframes levitate {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(0.5deg); }
+  }
+  .animate-levitate { animation: levitate 8s ease-in-out infinite; }
+
+  /* Preloader */
+  #preloader {
+    position: fixed; inset: 0; z-index: 99999; background: #000;
+    display: flex; justify-content: center; align-items: center;
+    transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  #preloader.loaded { transform: translateY(-100%); }
+  .loader-text { font-size: 4rem; color: #fff; font-family: 'JetBrains Mono', monospace; font-weight: 200; }
+
+  /* Custom Cursor */
+  @media (pointer: fine) {
+    body, a, button, input, textarea { cursor: none !important; }
+    .custom-cursor {
+      position: fixed; top: 0; left: 0; width: 8px; height: 8px;
+      background: #eca8d6; border-radius: 50%; pointer-events: none; z-index: 100000;
+      transform: translate(-50%, -50%); transition: width 0.3s, height 0.3s, background-color 0.3s, border 0.3s;
+    }
+    .custom-cursor.hover { width: 50px; height: 50px; background: rgba(236, 168, 214, 0.1); border: 1px solid rgba(236, 168, 214, 0.5); }
+  }
+
+  /* Split Text */
+  .char {
+    display: inline-block; opacity: 0; transform: translateY(100%);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .char.is-visible { opacity: 1; transform: translateY(0); }
+
+  /* Lazy image rendering */
+  img { content-visibility: auto; }
+
+  /* Animation Base Styles */
+  .js-enabled .reveal {
+    opacity: 0;
+    transform: translateY(2.5rem);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .js-enabled .reveal-left {
+    opacity: 0;
+    transform: translateX(-3rem);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .js-enabled .reveal.is-visible,
+  .js-enabled .reveal-left.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+<script>document.documentElement.classList.add('js-enabled');</script>
+</head>
+
+<body class="font-sans antialiased">
+<!-- Preloader -->
+<div id="preloader">
+  <div class="loader-text">0%</div>
+</div>
+
+<!-- Custom Cursor -->
+<div class="custom-cursor"></div>
+<!-- Global Particles Network Background -->
+<div id="particles-js" class="fixed inset-0 z-40 pointer-events-none mix-blend-screen opacity-50"></div>
+
+<main class="relative min-h-screen overflow-x-hidden">
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- NAVBAR -->
+<!-- ═══════════════════════════════════════════ -->
+<header class="fixed z-50 transition-all duration-500 top-0 left-0 right-0">
+  <nav class="mx-auto transition-all duration-500 bg-transparent max-w-[1400px]">
+    <div class="flex items-center justify-between transition-all duration-500 px-6 lg:px-8 h-20">
+      <a href="#" class="flex items-center gap-2 group">
+        <span class="font-display tracking-tight transition-all duration-500 text-2xl text-white">PRIYANSU</span>
+        <span class="font-mono transition-all duration-500 text-xs mt-1 text-white/60">©</span>
+      </a>
+      <div class="hidden md:flex items-center gap-12">
+        <a href="#about" class="text-sm transition-colors duration-300 relative group text-white/70 hover:text-white">About<span class="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full bg-white"></span></a>
+        <a href="#projects" class="text-sm transition-colors duration-300 relative group text-white/70 hover:text-white">Projects<span class="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full bg-white"></span></a>
+        <a href="#education" class="text-sm transition-colors duration-300 relative group text-white/70 hover:text-white">Education<span class="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full bg-white"></span></a>
+        <a href="#skills" class="text-sm transition-colors duration-300 relative group text-white/70 hover:text-white">Skills<span class="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full bg-white"></span></a>
+        <a href="#contact" class="text-sm transition-colors duration-300 relative group text-white/70 hover:text-white">Contact<span class="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full bg-white"></span></a>
+      </div>
+      <div class="hidden md:flex items-center gap-4">
+        <a href="https://github.com/ommpriyansu1-gif" target="_blank" class="transition-all duration-500 text-sm text-white/70 hover:text-white">GitHub</a>
+        <a href="https://linkedin.com/in/priyansu-chhotaray" target="_blank" class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium rounded-full transition-all duration-500 bg-white hover:bg-white/90 text-black px-6 h-8">LinkedIn</a>
+      </div>
+      <!-- Hamburger Menu (Mobile) -->
+      <button id="mobile-menu-btn" class="md:hidden relative flex flex-col justify-center gap-1.5 z-[60] w-8 h-8 group focus:outline-none">
+        <span class="w-full h-[2px] bg-white transition-all duration-300"></span>
+        <span class="w-full h-[2px] bg-white transition-all duration-300"></span>
+        <span class="w-full h-[2px] bg-white transition-all duration-300"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col justify-center items-center gap-8 opacity-0 pointer-events-none transition-opacity duration-500">
+    <a href="#about" class="text-4xl font-display text-white mobile-link">About</a>
+    <a href="#projects" class="text-4xl font-display text-white mobile-link">Projects</a>
+    <a href="#education" class="text-4xl font-display text-white mobile-link">Education</a>
+    <a href="#skills" class="text-4xl font-display text-white mobile-link">Skills</a>
+    <a href="#contact" class="text-4xl font-display text-white mobile-link">Contact</a>
+    <div class="flex items-center gap-8 mt-8">
+      <a href="https://github.com/ommpriyansu1-gif" target="_blank" class="text-white/70 hover:text-white">GitHub</a>
+      <a href="https://linkedin.com/in/priyansu-chhotaray" target="_blank" class="text-white/70 hover:text-white">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 1: HERO -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="relative min-h-screen flex flex-col justify-center items-start overflow-hidden bg-black">
+  <!-- Video Background -->
+  <div class="absolute inset-0 z-0 bg-[#0a0a0a]">
+    <video id="bg-video" autoplay muted loop playsinline aria-hidden="true" class="w-full h-full object-cover object-center opacity-80" poster="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Upscaled%20Image%20%2813%29-OQ2DiR3ElVsUg8kTvTL1kC5A3Q6maM.png">
+      <source src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/bg-hero-0BnFGdr81Ifnj3WbBZoNt1KE4D5DMT.mp4" type="video/mp4"/>
+    </video>
+    <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60"></div>
+  </div>
+
+  <!-- Grid Overlay -->
+  <div class="absolute inset-0 z-[2] overflow-hidden pointer-events-none opacity-20">
+    <div class="absolute h-px bg-white/10" style="top:12.5%;left:0;right:0"></div>
+    <div class="absolute h-px bg-white/10" style="top:25%;left:0;right:0"></div>
+    <div class="absolute h-px bg-white/10" style="top:37.5%;left:0;right:0"></div>
+    <div class="absolute h-px bg-white/10" style="top:50%;left:0;right:0"></div>
+    <div class="absolute h-px bg-white/10" style="top:62.5%;left:0;right:0"></div>
+    <div class="absolute h-px bg-white/10" style="top:75%;left:0;right:0"></div>
+    <div class="absolute h-px bg-white/10" style="top:87.5%;left:0;right:0"></div>
+    <div class="absolute w-px bg-white/10" style="left:8.33%;top:0;bottom:0"></div>
+    <div class="absolute w-px bg-white/10" style="left:16.66%;top:0;bottom:0"></div>
+    <div class="absolute w-px bg-white/10" style="left:25%;top:0;bottom:0"></div>
+    <div class="absolute w-px bg-white/10" style="left:33.33%;top:0;bottom:0"></div>
+    <div class="absolute w-px bg-white/10" style="left:41.66%;top:0;bottom:0"></div>
+    <div class="absolute w-px bg-white/10" style="left:50%;top:0;bottom:0"></div>
+    <div class="absolute w-px bg-white/10" style="left:58.33%;top:0;bottom:0"></div>
+    <div class="absolute w-px bg-white/10" style="left:66.66%;top:0;bottom:0"></div>
+    <div class="absolute w-px bg-white/10" style="left:75%;top:0;bottom:0"></div>
+    <div class="absolute w-px bg-white/10" style="left:83.33%;top:0;bottom:0"></div>
+    <div class="absolute w-px bg-white/10" style="left:91.66%;top:0;bottom:0"></div>
+  </div>
+
+  <!-- Hero Content -->
+  <div class="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 py-32 lg:py-40">
+    <div class="lg:max-w-[55%]">
+      <div class="mb-8 reveal" style="transition-delay:200ms">
+        <span class="inline-flex items-center gap-3 text-sm font-mono text-white/60">
+          <span class="w-8 h-px bg-white/30"></span>Entry-Level Web Developer · MCA @ ITER (SOA)
+        </span>
+      </div>
+      <div class="mb-12">
+        <h1 aria-label="Priyansu Chhotaray, building web solutions" class="text-left text-[clamp(2rem,6vw,7rem)] font-display leading-[0.92] tracking-tight text-white reveal" style="transition-delay:400ms">
+          <span class="block whitespace-nowrap" id="split-name">Priyansu Chhotaray,</span>
+          <span class="block whitespace-nowrap">building web
+            <span class="relative inline-block" id="colorWord">
+              <span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(236,168,214);transition:color 0.4s ease">s</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(197,151,235);transition:color 0.4s ease">o</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(158,152,250);transition:color 0.4s ease">l</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(121,205,249);transition:color 0.4s ease">u</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(145,220,188);transition:color 0.4s ease">t</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(230,197,66);transition:color 0.4s ease">i</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(245,181,112);transition:color 0.4s ease">o</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(236,168,214);transition:color 0.4s ease">n</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(197,151,235);transition:color 0.4s ease">s</span>
+            </span>
+          </span>
+        </h1>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Stats -->
+  <div class="absolute bottom-12 left-0 right-0 px-6 lg:px-12 reveal" style="transition-delay:800ms">
+    <div class="max-w-[1400px] mx-auto flex items-start gap-10 lg:gap-20">
+      <div class="flex flex-col gap-2">
+        <span class="text-3xl lg:text-4xl font-display text-white">React.js</span>
+        <span class="text-xs text-white/50 leading-tight">web development</span>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span class="text-3xl lg:text-4xl font-display text-white">Python</span>
+        <span class="text-xs text-white/50 leading-tight">programming &amp; data</span>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span class="text-3xl lg:text-4xl font-display text-white">SQL</span>
+        <span class="text-xs text-white/50 leading-tight">data &amp; databases</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 2: ABOUT ME (Capabilities layout) -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="about" class="relative py-24 lg:py-32 overflow-hidden">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <!-- Section Header -->
+    <div class="relative mb-24 lg:mb-32">
+      <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
+            <span class="w-12 h-px bg-foreground/30"></span>About Me
+          </span>
+          <h2 class="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] reveal">Motivated<br/><span class="text-muted-foreground">learner.</span></h2>
+        </div>
+        <div class="lg:col-span-5 lg:pb-4">
+          <p class="text-xl text-muted-foreground leading-relaxed reveal" style="transition-delay:200ms">BCA graduate and first-semester MCA student at ITER, Siksha ‘O’ Anusandhan University, Bhubaneswar. I build interactive React.js web experiences and approach technical problems through structured, hands-on troubleshooting.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature Card (full-width) -->
+    <div class="grid lg:grid-cols-12 gap-4 lg:gap-6">
+      <div class="lg:col-span-12 relative bg-black border border-foreground/10 min-h-[500px] overflow-hidden group transition-all duration-700 flex reveal" style="transition-delay:300ms">
+        <div class="relative flex-1 p-8 lg:p-12 bg-black">
+          <div class="relative z-10">
+            <span class="font-mono text-sm text-muted-foreground">01</span>
+            <h3 class="text-3xl lg:text-4xl font-display mt-4 mb-6 group-hover:translate-x-2 transition-transform duration-500">Currently seeking</h3>
+            <p class="text-lg text-muted-foreground leading-relaxed max-w-md mb-8">Remote web development internships and entry-level full-stack roles. Also open to remote IT support, network troubleshooting and freelance interactive React.js projects.</p>
+            <p class="text-lg text-muted-foreground leading-relaxed max-w-md">I work with React.js, Python, SQL, C++, and HTML5, building practical skills in web development and IT support through hands-on learning.</p>
+          </div>
+        </div>
+        <div class="hidden lg:block relative w-[42%] shrink-0 overflow-hidden cursor-pointer" data-tilt data-tilt-glare data-tilt-max-glare="0.4" data-tilt-scale="1.02" data-tilt-max="10">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Upscaled%20Image%20%2812%29-ng3RrNnsPMJ5CrtOjcPTmhHg01W11q.png" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-center" style="transform:scaleX(-1)"/>
+          <div class="absolute inset-0 bg-gradient-to-r from-black via-transparent to-transparent pointer-events-none"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 3: PROJECTS (Process layout) -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="projects" class="relative py-24 lg:py-32 bg-[oklch(0.09_0.01_260)] text-white overflow-hidden">
+  <div class="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-white/[0.02] blur-[100px] pointer-events-none"></div>
+  <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
+    <!-- Header + Tree Image -->
+    <div class="relative mb-0 lg:mb-0 grid lg:grid-cols-2 gap-4 lg:gap-12 items-end">
+      <div class="overflow-hidden pb-0 lg:pb-32">
+        <div class="reveal-left" style="transition-delay:0ms">
+          <span class="inline-flex items-center gap-3 text-sm font-mono text-white/40 mb-8">
+            <span class="w-12 h-px bg-white/20"></span>Projects
+          </span>
+        </div>
+        <h2 class="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.85] reveal" style="transition-delay:100ms">
+          <span class="block">Create.</span>
+          <span class="block text-white/30">Build.</span>
+          <span class="block text-white/10">Learn.</span>
+        </h2>
+      </div>
+      <div class="relative h-[320px] lg:h-[640px] overflow-hidden reveal cursor-pointer" style="transition-delay:200ms" data-tilt data-tilt-scale="1.05" data-tilt-max="15">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/tree-uAia6REvB137CQyHFCf0za3O6h2zKO.png" alt="" aria-hidden="true" loading="lazy" class="absolute bottom-0 left-0 w-full h-full object-contain object-bottom"/>
+        <div class="absolute inset-0 bg-gradient-to-r from-[oklch(0.09_0.01_260)] via-transparent to-transparent pointer-events-none"></div>
+      </div>
+    </div>
+
+    <!-- Featured project -->
+    <div class="grid gap-4 max-w-3xl">
+      <!-- Project 1 -->
+      <div class="relative text-left p-8 lg:p-12 border transition-all duration-500 bg-black border-white/60 reveal" style="transition-delay:0ms">
+        <div class="flex items-center gap-4 mb-8">
+          <span class="text-4xl font-display text-accent">01</span>
+          <div class="flex-1 h-px bg-white/10 overflow-hidden"><div class="h-full bg-accent/50 animate-progress"></div></div>
+        </div>
+        <h3 class="text-3xl lg:text-4xl font-display mb-2">Personal React.js Portfolio Projects</h3>
+        <span class="text-xl text-white/40 font-display block mb-6">Independent projects · Vercel deployment</span>
+        <p class="text-white/60 leading-relaxed">Built and deployed responsive, interactive 3D-animated portfolio websites using React.js and HTML5. Developed interactive components and refined the experience through implementation and iteration.</p>
+        <a class="inline-block mt-6 text-accent underline underline-offset-4" href="https://github.com/ommpriyansu1-gif" target="_blank" rel="noopener noreferrer">View code on GitHub</a>
+        <div class="absolute bottom-0 left-0 right-0 h-1 bg-accent transition-transform duration-500 origin-left scale-x-100"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 4: EDUCATION (Infra layout) -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="education" class="relative py-32 lg:py-40 overflow-hidden">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="mb-20">
+      <span class="inline-flex items-center gap-4 text-sm font-mono text-muted-foreground mb-8 reveal">
+        <span class="w-12 h-px bg-foreground/20"></span>Academic Journey
+      </span>
+      <div class="grid lg:grid-cols-[auto_1fr] gap-8 lg:gap-16 items-stretch">
+        <div class="w-48 lg:w-72 xl:w-80 shrink-0 reveal cursor-pointer" style="transition-delay:100ms" data-tilt data-tilt-scale="1.1" data-tilt-max="20">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/world-3i68QNWJwmO7W19ztZWbevAwJQHzYL.png" alt="Education globe" loading="lazy" class="w-full h-full object-contain object-center filter drop-shadow-[0_0_30px_rgba(236,168,214,0.3)]"/>
+        </div>
+        <div class="flex flex-col justify-center">
+          <h2 class="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] reveal" style="transition-delay:200ms">Consistent<br/><span class="text-muted-foreground">excellence.</span></h2>
+          <p class="mt-8 text-xl text-muted-foreground leading-relaxed max-w-lg reveal" style="transition-delay:300ms">Strong academic foundations from Secondary Education through to Master of Computer Applications at ITER, SOA University.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="grid lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 relative p-8 lg:p-12 border border-foreground/10 bg-foreground/[0.02] overflow-hidden reveal" style="transition-delay:100ms">
+        <!-- Connecting lines animation -->
+        <div class="absolute inset-0 opacity-70">
+          <svg class="absolute inset-0 w-full h-full" style="pointer-events:none">
+            <line x1="10%" y1="10%" x2="30%" y2="10%" class="connecting-line" style="animation-delay:0s"></line>
+            <line x1="30%" y1="10%" x2="50%" y2="10%" class="connecting-line" style="animation-delay:0.15s"></line>
+            <line x1="50%" y1="10%" x2="70%" y2="10%" class="connecting-line" style="animation-delay:0.3s"></line>
+            <line x1="70%" y1="10%" x2="90%" y2="10%" class="connecting-line" style="animation-delay:0.45s"></line>
+            <line x1="90%" y1="10%" x2="10%" y2="35%" class="connecting-line" style="animation-delay:0.6s"></line>
+            <line x1="10%" y1="35%" x2="30%" y2="35%" class="connecting-line" style="animation-delay:0.75s"></line>
+            <line x1="30%" y1="35%" x2="50%" y2="35%" class="connecting-line" style="animation-delay:0.9s"></line>
+            <line x1="50%" y1="35%" x2="70%" y2="35%" class="connecting-line" style="animation-delay:1.05s"></line>
+            <line x1="70%" y1="35%" x2="90%" y2="35%" class="connecting-line" style="animation-delay:1.2s"></line>
+            <line x1="10%" y1="60%" x2="30%" y2="60%" class="connecting-line" style="animation-delay:1.5s"></line>
+            <line x1="30%" y1="60%" x2="50%" y2="60%" class="connecting-line" style="animation-delay:1.65s"></line>
+            <line x1="50%" y1="60%" x2="70%" y2="60%" class="connecting-line" style="animation-delay:1.8s"></line>
+            <line x1="70%" y1="60%" x2="90%" y2="60%" class="connecting-line" style="animation-delay:1.95s"></line>
+            <line x1="10%" y1="85%" x2="30%" y2="85%" class="connecting-line" style="animation-delay:2.25s"></line>
+            <line x1="30%" y1="85%" x2="50%" y2="85%" class="connecting-line" style="animation-delay:2.4s"></line>
+            <line x1="50%" y1="85%" x2="70%" y2="85%" class="connecting-line" style="animation-delay:2.55s"></line>
+          </svg>
+          <!-- Pulsing dots -->
+          <div class="absolute w-1.5 h-1.5 rounded-full bg-accent" style="left:10%;top:10%;animation:pulse 2s ease-in-out 0s infinite"></div>
+          <div class="absolute w-1.5 h-1.5 rounded-full bg-accent" style="left:50%;top:10%;animation:pulse 2s ease-in-out 0.2s infinite"></div>
+          <div class="absolute w-1.5 h-1.5 rounded-full bg-accent" style="left:90%;top:10%;animation:pulse 2s ease-in-out 0.4s infinite"></div>
+          <div class="absolute w-1.5 h-1.5 rounded-full bg-accent" style="left:30%;top:35%;animation:pulse 2s ease-in-out 0.6s infinite"></div>
+          <div class="absolute w-1.5 h-1.5 rounded-full bg-accent" style="left:70%;top:35%;animation:pulse 2s ease-in-out 0.8s infinite"></div>
+          <div class="absolute w-1.5 h-1.5 rounded-full bg-accent" style="left:10%;top:60%;animation:pulse 2s ease-in-out 1s infinite"></div>
+          <div class="absolute w-1.5 h-1.5 rounded-full bg-accent" style="left:50%;top:60%;animation:pulse 2s ease-in-out 1.2s infinite"></div>
+          <div class="absolute w-1.5 h-1.5 rounded-full bg-accent" style="left:90%;top:60%;animation:pulse 2s ease-in-out 1.4s infinite"></div>
+          <div class="absolute w-1.5 h-1.5 rounded-full bg-accent" style="left:30%;top:85%;animation:pulse 2s ease-in-out 1.6s infinite"></div>
+          <div class="absolute w-1.5 h-1.5 rounded-full bg-accent" style="left:70%;top:85%;animation:pulse 2s ease-in-out 1.8s infinite"></div>
+        </div>
+        <div class="relative z-10">
+          <div class="flex items-baseline gap-2 mb-4">
+            <span class="text-8xl lg:text-[10rem] font-display leading-none">4</span>
+            <span class="text-2xl text-muted-foreground">education stages</span>
+          </div>
+          <p class="text-muted-foreground max-w-md">A strong academic foundation built across highly reputed schools and universities in India.</p>
+        </div>
+      </div>
+      <div class="flex flex-col gap-6">
+        <div class="p-8 border border-foreground/10 bg-foreground/[0.02] reveal" style="transition-delay:200ms">
+          <span class="text-5xl lg:text-6xl font-display">7.11</span>
+          <span class="block text-sm text-muted-foreground mt-2">BCA CGPA (ITER)</span>
+        </div>
+        <div class="p-8 border border-foreground/10 bg-foreground/[0.02] reveal" style="transition-delay:300ms">
+          <span class="text-5xl lg:text-6xl font-display">MCA</span>
+          <span class="block text-sm text-muted-foreground mt-2">First-semester student</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Education Cards -->
+    <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 reveal" style="transition-delay:400ms">
+      <div class="p-6 border transition-all duration-300 cursor-default border-foreground/30 bg-foreground/[0.04]">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="w-2 h-2 rounded-full bg-accent"></span>
+          <span class="text-xs font-mono text-muted-foreground uppercase tracking-wider">current</span>
+        </div>
+        <span class="font-medium block mb-1">MCA</span>
+        <span class="text-sm text-muted-foreground">ITER, Siksha ‘O’ Anusandhan University | First semester</span>
+      </div>
+      <div class="p-6 border transition-all duration-300 cursor-default border-foreground/10">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="w-2 h-2 rounded-full bg-foreground/20"></span>
+          <span class="text-xs font-mono text-muted-foreground uppercase tracking-wider">completed</span>
+        </div>
+        <span class="font-medium block mb-1">BCA</span>
+        <span class="text-sm text-muted-foreground">ITER, Siksha ‘O’ Anusandhan University | 2022–2025 · 7.11 CGPA</span>
+      </div>
+      <div class="p-6 border transition-all duration-300 cursor-default border-foreground/10">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="w-2 h-2 rounded-full bg-foreground/20"></span>
+          <span class="text-xs font-mono text-muted-foreground uppercase tracking-wider">completed</span>
+        </div>
+        <span class="font-medium block mb-1">Higher Secondary</span>
+        <span class="text-sm text-muted-foreground">DAV Public School Unit 8 | CBSE · 2020–2022</span>
+      </div>
+      <div class="p-6 border transition-all duration-300 cursor-default border-foreground/10">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="w-2 h-2 rounded-full bg-foreground/20"></span>
+          <span class="text-xs font-mono text-muted-foreground uppercase tracking-wider">completed</span>
+        </div>
+        <span class="font-medium block mb-1">Secondary</span>
+        <span class="text-sm text-muted-foreground">Vikash Residential School | CBSE · 2018–2020</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 5: CERTIFICATIONS (Metrics layout) -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="relative py-32 lg:py-40 overflow-hidden">
+  <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="grid lg:grid-cols-12 gap-8 mb-20 lg:mb-32">
+      <div class="lg:col-span-8 lg:col-start-1">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="flex items-center gap-2 px-3 py-1 bg-accent/10 text-accent text-xs font-mono">
+            <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>LEARNING
+          </span>
+        </div>
+        <h2 class="text-6xl md:text-7xl lg:text-[140px] font-display tracking-tight leading-[0.95] reveal">Training &amp;<br/><span class="text-muted-foreground">certifications.</span></h2>
+      </div>
+    </div>
+
+    <!-- Training and certifications -->
+    <div class="grid lg:grid-cols-2 gap-6">
+      <article class="bg-foreground/[0.02] border border-foreground/10 p-8 lg:p-10 reveal">
+        <p class="text-sm text-muted-foreground font-mono mb-3">MoxieTEK · Jan–Jun 2026</p>
+        <h3 class="text-3xl font-display mb-4">Data Science with AI</h3>
+        <p class="text-muted-foreground leading-relaxed">6-month mentor-guided internship · Certification</p>
+        <a class="inline-block mt-6 text-accent underline underline-offset-4" href="https://lnkd.in/p/dX9k6J3F" target="_blank" rel="noopener noreferrer">View certificate post</a>
+      </article>
+      <article class="bg-foreground/[0.02] border border-foreground/10 p-8 lg:p-10 reveal">
+        <p class="text-sm text-muted-foreground font-mono mb-3">Virtual job simulation · Training, not employment</p>
+        <h3 class="text-3xl font-display mb-4">Tata GenAI Powered Data Analytics</h3>
+        <p class="text-muted-foreground leading-relaxed">Data analytics and applied learning.</p>
+        <a class="inline-block mt-6 text-accent underline underline-offset-4" href="https://lnkd.in/p/dy49tiic" target="_blank" rel="noopener noreferrer">View certificate post</a>
+      </article>
+      <article class="bg-foreground/[0.02] border border-foreground/10 p-8 lg:p-10 reveal">
+        <p class="text-sm text-muted-foreground font-mono mb-3">Web fundamentals · Certification</p>
+        <h3 class="text-3xl font-display mb-4">HTML Certification</h3>
+        <a class="inline-block mt-6 text-accent underline underline-offset-4" href="https://lnkd.in/p/d3Z9mGJz" target="_blank" rel="noopener noreferrer">View certificate post</a>
+      </article>
+      <article class="bg-foreground/[0.02] border border-foreground/10 p-8 lg:p-10 reveal">
+        <p class="text-sm text-muted-foreground font-mono mb-3">Programming · Certification</p>
+        <h3 class="text-3xl font-display mb-4">Python Certification</h3>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 6: SKILLS (Integrations layout) -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="skills" class="relative overflow-hidden">
+  <div class="relative z-10 pt-32 lg:pt-40 text-center">
+    <span class="inline-flex items-center gap-4 text-sm font-mono text-muted-foreground mb-8 justify-center reveal">
+      <span class="w-12 h-px bg-foreground/20"></span>Technical Arsenal<span class="w-12 h-px bg-foreground/20"></span>
+    </span>
+    <h2 class="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] reveal" style="transition-delay:100ms">Skills in<br/><span class="text-muted-foreground">practice.</span></h2>
+    <p class="mt-8 text-xl text-muted-foreground leading-relaxed max-w-lg mx-auto reveal" style="transition-delay:200ms">Building practical skills in web development, programming and data, IT support, and network troubleshooting.</p>
+  </div>
+
+  <!-- Connection Image -->
+  <div class="relative w-full h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px] -mt-8 lg:-mt-16 reveal animate-levitate cursor-pointer" style="transition-delay:300ms" data-tilt data-tilt-max="4" data-tilt-speed="1000" data-tilt-perspective="1500" data-tilt-scale="1.03">
+    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/connection-KeJwWPQvn6l0a7C48tCARYtNEdC92H.png" alt="Two mossy hands reaching towards each other with a glowing red connection" aria-hidden="true" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-center mix-blend-screen opacity-90"/>
+  </div>
+
+  <!-- Skills Grid -->
+  <div class="relative z-10 mt-0 lg:-mt-24 max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-16">
+      <div class="group relative overflow-hidden p-6 lg:p-8 border transition-all duration-500 cursor-default border-foreground/10 hover:border-foreground/30 reveal" style="transition-delay:300ms">
+        <span class="absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 bg-foreground/10 text-muted-foreground">Language</span>
+        <div class="w-10 h-10 mb-6 flex items-center justify-center text-foreground/60">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v.07H6.85l-.62.18-.56.3-.5.44-.43.57-.35.71-.28.85-.2 1-.13 1.13-.06 1.28.02 1.4.11 1.47.21 1.42.31 1.21.41.85-.41.46-.21.16-.17.12-.15.08-.12.05-.13.03-.14.01-.13-.01-.13-.03-.15-.05-.16-.09-.17-.12-.18-.17-.42-.46-.31-.66-.21-.88-.13-1.12-.06-1.36l.02-1.01.07-.88.14-.79.2-.71.26-.63.31-.57.37-.5.42-.44.47-.38.52-.32.57-.27.6-.2.65-.15.68-.1.71-.04.74.02.76.08.78.14.79.22.78.3.76.38-.47.5-.34.41-.27.31-.24.2-.23.12-.23.04h-.08z"/></svg>
+        </div>
+        <span class="font-medium block">Python</span>
+        <div class="absolute bottom-0 left-0 right-0 h-px bg-foreground/20 overflow-hidden"><div class="h-full bg-foreground transition-all duration-500 w-0 group-hover:w-full"></div></div>
+      </div>
+      <div class="group relative overflow-hidden p-6 lg:p-8 border transition-all duration-500 cursor-default border-foreground/10 hover:border-foreground/30 reveal" style="transition-delay:330ms">
+        <span class="absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 bg-foreground/10 text-muted-foreground">Language</span>
+        <div class="w-10 h-10 mb-6 flex items-center justify-center text-foreground/60">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M.938 4.73v14.54h22.124V4.73H.938zm9.252 8.145c0 2.276-1.329 3.318-3.27 3.318-1.75 0-2.765-.907-3.283-2.003l1.783-1.077c.344.609.655 1.124 1.408 1.124.72 0 1.176-.282 1.176-1.38V7.47h2.186v5.405zm5.19 3.318c-2.033 0-3.349-.969-3.99-2.239l1.783-1.032c.47.768 1.085 1.336 2.168 1.336.91 0 1.493-.455 1.493-1.086 0-.752-.597-1.018-1.603-1.455l-.55-.236c-1.588-.676-2.643-1.525-2.643-3.318 0-1.651 1.258-2.909 3.224-2.909 1.4 0 2.406.487 3.131 1.762l-1.714 1.1c-.377-.676-.785-.941-1.417-.941-.645 0-1.055.41-1.055.941 0 .659.41.925 1.357 1.332l.55.236c1.87.802 2.927 1.621 2.927 3.461 0 1.983-1.557 3.068-3.65 3.068h-.01z"/></svg>
+        </div>
+        <span class="font-medium block">Web Development</span>
+        <div class="absolute bottom-0 left-0 right-0 h-px bg-foreground/20 overflow-hidden"><div class="h-full bg-foreground transition-all duration-500 w-0 group-hover:w-full"></div></div>
+      </div>
+      <div class="group relative overflow-hidden p-6 lg:p-8 border transition-all duration-500 cursor-default border-foreground/10 hover:border-foreground/30 reveal" style="transition-delay:360ms">
+        <span class="absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 bg-foreground/10 text-muted-foreground">Language</span>
+        <div class="w-10 h-10 mb-6 flex items-center justify-center text-foreground/60 text-2xl font-bold font-mono">C++</div>
+        <span class="font-medium block">C++</span>
+        <div class="absolute bottom-0 left-0 right-0 h-px bg-foreground/20 overflow-hidden"><div class="h-full bg-foreground transition-all duration-500 w-0 group-hover:w-full"></div></div>
+      </div>
+      <div class="group relative overflow-hidden p-6 lg:p-8 border transition-all duration-500 cursor-default border-foreground/10 hover:border-foreground/30 reveal" style="transition-delay:390ms">
+        <span class="absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 bg-foreground/10 text-muted-foreground">Database</span>
+        <div class="w-10 h-10 mb-6 flex items-center justify-center text-foreground/60 text-2xl font-bold font-mono">SQL</div>
+        <span class="font-medium block">SQL</span>
+        <div class="absolute bottom-0 left-0 right-0 h-px bg-foreground/20 overflow-hidden"><div class="h-full bg-foreground transition-all duration-500 w-0 group-hover:w-full"></div></div>
+      </div>
+      <div class="group relative overflow-hidden p-6 lg:p-8 border transition-all duration-500 cursor-default border-foreground/10 hover:border-foreground/30 reveal" style="transition-delay:420ms">
+        <span class="absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 bg-foreground/10 text-muted-foreground">Framework</span>
+        <div class="w-10 h-10 mb-6 flex items-center justify-center text-foreground/60">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.31 0-.592.068-.852.2a1.56 1.56 0 0 0-.67.637c-.87 1.506.256 4.18 2.717 7.012C5.786 12.258 4.07 14.74 4.07 16.48c0 .965.693 1.52 1.298 1.52 1.346 0 3.107-.96 4.888-2.623 1.78 1.654 3.542 2.603 4.887 2.603.31 0 .592-.069.852-.2a1.56 1.56 0 0 0 .67-.637c.87-1.507-.255-4.18-2.717-7.013 2.516-3.068 3.686-5.754 2.717-7.262a1.56 1.56 0 0 0-.67-.637 1.748 1.748 0 0 0-.852-.2h-.006z"/></svg>
+        </div>
+        <span class="font-medium block">React.js</span>
+        <div class="absolute bottom-0 left-0 right-0 h-px bg-foreground/20 overflow-hidden"><div class="h-full bg-foreground transition-all duration-500 w-0 group-hover:w-full"></div></div>
+      </div>
+      <div class="group relative overflow-hidden p-6 lg:p-8 border transition-all duration-500 cursor-default border-foreground/10 hover:border-foreground/30 reveal" style="transition-delay:450ms">
+        <span class="absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 bg-foreground/10 text-muted-foreground">Web</span>
+        <div class="w-10 h-10 mb-6 flex items-center justify-center text-foreground/60 text-2xl font-bold font-mono">&lt;/&gt;</div>
+        <span class="font-medium block">HTML5 &amp; Web Design</span>
+        <div class="absolute bottom-0 left-0 right-0 h-px bg-foreground/20 overflow-hidden"><div class="h-full bg-foreground transition-all duration-500 w-0 group-hover:w-full"></div></div>
+      </div>
+      <div class="group relative overflow-hidden p-6 lg:p-8 border transition-all duration-500 cursor-default border-foreground/10 hover:border-foreground/30 reveal" style="transition-delay:480ms">
+        <span class="absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 bg-foreground/10 text-muted-foreground">Analytics</span>
+        <div class="w-10 h-10 mb-6 flex items-center justify-center text-foreground/60 text-xl font-bold font-mono">DATA</div>
+        <span class="font-medium block">Data Analysis</span>
+        <div class="absolute bottom-0 left-0 right-0 h-px bg-foreground/20 overflow-hidden"><div class="h-full bg-foreground transition-all duration-500 w-0 group-hover:w-full"></div></div>
+      </div>
+      <div class="group relative overflow-hidden p-6 lg:p-8 border transition-all duration-500 cursor-default border-foreground/10 hover:border-foreground/30 reveal" style="transition-delay:510ms">
+        <span class="absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 bg-foreground/10 text-muted-foreground">Support</span>
+        <div class="w-10 h-10 mb-6 flex items-center justify-center text-foreground/60 text-xl font-bold font-mono">IT</div>
+        <span class="font-medium block">IT Support &amp; Network Troubleshooting</span>
+        <div class="absolute bottom-0 left-0 right-0 h-px bg-foreground/20 overflow-hidden"><div class="h-full bg-foreground transition-all duration-500 w-0 group-hover:w-full"></div></div>
+      </div>
+      <div class="group relative overflow-hidden p-6 lg:p-8 border border-foreground/10 hover:border-foreground/30 reveal">
+        <div class="w-10 h-10 mb-6 flex items-center justify-center text-foreground/60 text-xl font-bold font-mono">AI</div>
+        <span class="font-medium block">Generative AI · Applied Learning</span>
+      </div>
+      <div class="group relative overflow-hidden p-6 lg:p-8 border border-foreground/10 hover:border-foreground/30 reveal">
+        <div class="w-10 h-10 mb-6 flex items-center justify-center text-foreground/60 text-xl font-bold font-mono">IT</div>
+        <span class="font-medium block">Technical Support</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 7: CONTACT / FOOTER -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="contact" class="relative py-32 lg:py-40 bg-black text-white overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Upscaled%20Image%20%2813%29-OQ2DiR3ElVsUg8kTvTL1kC5A3Q6maM.png" alt="" aria-hidden="true" loading="lazy" class="w-full h-full object-cover opacity-30"/>
+    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent"></div>
+  </div>
+  <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 text-center">
+    <h2 class="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] mb-8 reveal">Let's<br/><span class="text-white/40">connect.</span></h2>
+    <p class="text-xl text-white/60 leading-relaxed max-w-lg mx-auto mb-12 reveal" style="transition-delay:100ms">I'm always open to new opportunities, collaborations, and conversations. Let's build something great together.</p>
+    <div class="max-w-xl mx-auto flex flex-col gap-5 mt-12 text-left reveal" style="transition-delay:200ms">
+      <a class="border-b border-white/20 py-3 hover:text-accent" href="mailto:ommpriyansu1@gmail.com">Email · ommpriyansu1@gmail.com</a>
+      <a class="border-b border-white/20 py-3 hover:text-accent" href="tel:+917008696705">Phone · +91 7008696705</a>
+      <a class="border-b border-white/20 py-3 hover:text-accent" href="https://www.linkedin.com/in/priyansu-chhotaray" target="_blank" rel="noopener noreferrer">LinkedIn · priyansu-chhotaray</a>
+      <a class="border-b border-white/20 py-3 hover:text-accent" href="https://github.com/ommpriyansu1-gif" target="_blank" rel="noopener noreferrer">GitHub · ommpriyansu1-gif</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="border-t border-foreground/10 py-8">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-4">
+    <span class="font-display text-lg">PRIYANSU</span>
+    <span class="text-sm text-muted-foreground">&copy; Priyansu Chhotaray. All rights reserved.</span>
+  </div>
+</footer>
+
+</main>
+
+<!-- Simple Vanilla JS for Interactions -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Initialize Vanilla Tilt
+  if (typeof VanillaTilt !== 'undefined') {
+    VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+      speed: 400
+    });
+  }
+
+  // Try to force video play just in case browser suspended it
+  var bgVideo = document.getElementById('bg-video');
+  if (bgVideo) {
+    try {
+      var playPromise = bgVideo.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(function(e) {
+          console.warn("Video autoplay prevented:", e);
+        });
+      }
+    } catch(err) {
+      console.warn("Video play error:", err);
+    }
+  }
+
+  // ═══════════════════════════════════════
+  // NAVBAR — Glass effect on scroll
+  // ═══════════════════════════════════════
+  var header = document.querySelector('header');
+  if (header) {
+    var nav = header.querySelector('nav');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 50) {
+        header.classList.add('bg-black', 'border-b', 'border-white/10');
+      } else {
+        header.classList.remove('bg-black', 'border-b', 'border-white/10');
+      }
+    });
+  }
+
+  // ═══════════════════════════════════════
+  // Intersection Observer for Reveal Animations
+  // ═══════════════════════════════════════
+  var observerOptions = {
+    root: null,
+    rootMargin: '0px 0px -10% 0px',
+    threshold: 0
+  };
+
+  var observer = new IntersectionObserver(function(entries, obs) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.reveal, .reveal-left').forEach(function(el) {
+    observer.observe(el);
+  });
+
+  // Force visible on hero immediately in case observer is delayed
+  setTimeout(function() {
+    document.querySelectorAll('section:first-of-type .reveal').forEach(function(el) {
+      el.classList.add('is-visible');
+    });
+  }, 100);
+
+  // Rainbow word letter-by-letter blur reveal (Hero section)
+  var colorSpans = document.querySelectorAll('#colorWord > span');
+  for (var i = 0; i < colorSpans.length; i++) {
+    (function(span, idx) {
+      setTimeout(function() {
+        span.style.transition = 'opacity 0.6s ease, filter 0.6s ease';
+        span.style.opacity = '1';
+        span.style.filter = 'blur(0px)';
+      }, 1000 + idx * 100);
+    })(colorSpans[i], i);
+  }
+
+  // ═══════════════════════════════════════
+  // Particles.js Initialization (Data Network)
+  // ═══════════════════════════════════════
+  if (typeof particlesJS !== 'undefined') {
+    particlesJS("particles-js", {
+      "particles": {
+        "number": { "value": 60, "density": { "enable": true, "value_area": 800 } },
+        "color": { "value": "#eca8d6" },
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.6, "random": false },
+        "size": { "value": 2, "random": true },
+        "line_linked": {
+          "enable": true,
+          "distance": 150,
+          "color": "#c597eb",
+          "opacity": 0.3,
+          "width": 1
+        },
+        "move": {
+          "enable": true,
+          "speed": 1.5,
+          "direction": "none",
+          "random": true,
+          "straight": false,
+          "out_mode": "out",
+          "bounce": false
+        }
+      },
+      "interactivity": {
+        "detect_on": "window", // Allows hovering over hero text to still interact
+        "events": {
+          "onhover": { "enable": true, "mode": "grab" },
+          "onclick": { "enable": true, "mode": "push" },
+          "resize": true
+        },
+        "modes": {
+          "grab": { "distance": 180, "line_linked": { "opacity": 0.8 } },
+          "push": { "particles_nb": 3 }
+        }
+      },
+      "retina_detect": true
+    });
+  }
+});
+
+// Split Text Logic for Hero
+const splitName = document.getElementById('split-name');
+if (splitName) {
+  const text = splitName.innerText;
+  splitName.innerHTML = '';
+  text.split('').forEach(char => {
+    const span = document.createElement('span');
+    span.innerHTML = char === ' ' ? '&nbsp;' : char;
+    span.className = 'char';
+    splitName.appendChild(span);
+  });
+}
+
+// Custom Cursor Logic
+const cursor = document.querySelector('.custom-cursor');
+if (cursor) {
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  const interactiveElements = document.querySelectorAll('a, button, input, textarea, [data-tilt], .mobile-link');
+  interactiveElements.forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+}
+
+// Mobile Menu Toggle
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+const mobileLinks = document.querySelectorAll('.mobile-link');
+if (mobileMenuBtn && mobileMenu) {
+  mobileMenuBtn.addEventListener('click', () => {
+    mobileMenuBtn.classList.toggle('is-open');
+    if (mobileMenuBtn.classList.contains('is-open')) {
+      mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+      mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+      document.body.style.overflow = 'hidden'; // Prevent scrolling when menu open
+    } else {
+      mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+      mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = '';
+    }
+  });
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenuBtn.classList.remove('is-open');
+      mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+      mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = '';
+    });
+  });
+}
+
+// Lenis Smooth Scrolling
+const lenis = new window.Lenis({
+  duration: 1.2,
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  direction: 'vertical',
+  gestureDirection: 'vertical',
+  smooth: true,
+  mouseMultiplier: 1,
+  smoothTouch: false,
+  touchMultiplier: 2,
+  infinite: false,
+});
+function raf(time) {
+  lenis.raf(time);
+  requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+
+// Preloader Logic
+let progress = 0;
+const loaderText = document.querySelector('.loader-text');
+const preloader = document.getElementById('preloader');
+if (preloader) {
+  const interval = setInterval(() => {
+    progress += Math.floor(Math.random() * 10) + 5;
+    if (progress >= 100) {
+      progress = 100;
+      clearInterval(interval);
+      if(loaderText) loaderText.innerText = progress + '%';
+      setTimeout(() => {
+        preloader.classList.add('loaded');
+        // Trigger Hero Text animation
+        document.querySelectorAll('.char').forEach((char, i) => {
+          setTimeout(() => char.classList.add('is-visible'), i * 30);
+        });
+      }, 400);
+    } else {
+      if(loaderText) loaderText.innerText = progress + '%';
+    }
+  }, 40);
+}
+
+</script>
+</body>
+</html>
