@@ -187,7 +187,7 @@ tailwind.config = {
 <!-- NAVBAR -->
 <!-- ═══════════════════════════════════════════ -->
 <header class="fixed z-50 transition-all duration-500 top-0 left-0 right-0">
-  <nav class="mx-auto transition-all duration-500 bg-transparent max-w-[1400px]">
+  <nav aria-label="Primary navigation" class="mx-auto transition-all duration-500 bg-transparent max-w-[1400px]">
     <div class="flex items-center justify-between transition-all duration-500 px-6 lg:px-8 h-20">
       <a href="#" class="flex items-center gap-2 group">
         <span class="font-display tracking-tight transition-all duration-500 text-2xl text-white">PRIYANSU</span>
@@ -197,15 +197,16 @@ tailwind.config = {
         <a href="#about" class="text-sm transition-colors duration-300 relative group text-white/70 hover:text-white">About<span class="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full bg-white"></span></a>
         <a href="#projects" class="text-sm transition-colors duration-300 relative group text-white/70 hover:text-white">Projects<span class="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full bg-white"></span></a>
         <a href="#education" class="text-sm transition-colors duration-300 relative group text-white/70 hover:text-white">Education<span class="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full bg-white"></span></a>
+        <a href="#training" class="text-sm transition-colors duration-300 relative group text-white/70 hover:text-white">Training<span class="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full bg-white"></span></a>
         <a href="#skills" class="text-sm transition-colors duration-300 relative group text-white/70 hover:text-white">Skills<span class="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full bg-white"></span></a>
         <a href="#contact" class="text-sm transition-colors duration-300 relative group text-white/70 hover:text-white">Contact<span class="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full bg-white"></span></a>
       </div>
       <div class="hidden md:flex items-center gap-4">
-        <a href="https://github.com/ommpriyansu1-gif" target="_blank" class="transition-all duration-500 text-sm text-white/70 hover:text-white">GitHub</a>
-        <a href="https://linkedin.com/in/priyansu-chhotaray" target="_blank" class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium rounded-full transition-all duration-500 bg-white hover:bg-white/90 text-black px-6 h-8">LinkedIn</a>
+        <a href="https://github.com/ommpriyansu1-gif" target="_blank" rel="noopener noreferrer" class="transition-all duration-500 text-sm text-white/70 hover:text-white">GitHub</a>
+        <a href="https://linkedin.com/in/priyansu-chhotaray" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium rounded-full transition-all duration-500 bg-white hover:bg-white/90 text-black px-6 h-8">LinkedIn</a>
       </div>
       <!-- Hamburger Menu (Mobile) -->
-      <button id="mobile-menu-btn" class="md:hidden relative flex flex-col justify-center gap-1.5 z-[60] w-8 h-8 group focus:outline-none">
+      <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden relative flex flex-col justify-center gap-1.5 z-[60] w-8 h-8 group focus:outline-none">
         <span class="w-full h-[2px] bg-white transition-all duration-300"></span>
         <span class="w-full h-[2px] bg-white transition-all duration-300"></span>
         <span class="w-full h-[2px] bg-white transition-all duration-300"></span>
@@ -214,17 +215,18 @@ tailwind.config = {
   </nav>
 
   <!-- Mobile Menu Overlay -->
-  <div id="mobile-menu" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col justify-center items-center gap-8 opacity-0 pointer-events-none transition-opacity duration-500">
+  <nav id="mobile-menu" aria-label="Mobile navigation" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col justify-center items-center gap-8 opacity-0 pointer-events-none transition-opacity duration-500">
     <a href="#about" class="text-4xl font-display text-white mobile-link">About</a>
     <a href="#projects" class="text-4xl font-display text-white mobile-link">Projects</a>
     <a href="#education" class="text-4xl font-display text-white mobile-link">Education</a>
+    <a href="#training" class="text-4xl font-display text-white mobile-link">Training</a>
     <a href="#skills" class="text-4xl font-display text-white mobile-link">Skills</a>
     <a href="#contact" class="text-4xl font-display text-white mobile-link">Contact</a>
     <div class="flex items-center gap-8 mt-8">
-      <a href="https://github.com/ommpriyansu1-gif" target="_blank" class="text-white/70 hover:text-white">GitHub</a>
-      <a href="https://linkedin.com/in/priyansu-chhotaray" target="_blank" class="text-white/70 hover:text-white">LinkedIn</a>
+      <a href="https://github.com/ommpriyansu1-gif" target="_blank" rel="noopener noreferrer" class="text-white/70 hover:text-white">GitHub</a>
+      <a href="https://linkedin.com/in/priyansu-chhotaray" target="_blank" rel="noopener noreferrer" class="text-white/70 hover:text-white">LinkedIn</a>
     </div>
-  </div>
+  </nav>
 </header>
 
 <!-- ═══════════════════════════════════════════ -->
@@ -428,7 +430,7 @@ tailwind.config = {
         </div>
         <div class="flex flex-col justify-center">
           <h2 class="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] reveal" style="transition-delay:200ms">Consistent<br/><span class="text-muted-foreground">excellence.</span></h2>
-          <p class="mt-8 text-xl text-muted-foreground leading-relaxed max-w-lg reveal" style="transition-delay:300ms">Academic journey from CBSE secondary education through a Bachelor of Computer Applications at ITER, Siksha ‘O’ Anusandhan University, to a Master of Computer Applications at the same university in Bhubaneswar.</p>
+          <p class="mt-8 text-xl text-muted-foreground leading-relaxed max-w-lg reveal" style="transition-delay:300ms">Academic journey from CBSE secondary education through a Bachelor of Computer Applications at Siksha ‘O’ Anusandhan University (ITER), to a Master of Computer Applications at the same university in Bhubaneswar.</p>
         </div>
       </div>
     </div>
@@ -473,7 +475,7 @@ tailwind.config = {
             <span class="text-8xl lg:text-[10rem] font-display leading-none">4</span>
             <span class="text-2xl text-muted-foreground">education stages</span>
           </div>
-          <p class="text-muted-foreground max-w-md">A strong academic foundation built across highly reputed schools and universities in India.</p>
+          <p class="text-muted-foreground max-w-md">Four stages of education, from CBSE secondary school through undergraduate study to the current MCA program.</p>
         </div>
       </div>
       <div class="flex flex-col gap-6">
@@ -511,7 +513,7 @@ tailwind.config = {
           <span class="w-2 h-2 rounded-full bg-foreground/20"></span>
           <span class="text-xs font-mono text-muted-foreground uppercase tracking-wider">completed</span>
         </div>
-        <span class="font-medium block mb-1">Higher Secondary</span>
+        <span class="font-medium block mb-1">Higher Secondary Education</span>
         <span class="text-sm text-muted-foreground">DAV Public School Unit 8 | CBSE · 2020–2022</span>
       </div>
       <div class="p-6 border transition-all duration-300 cursor-default border-foreground/10">
@@ -519,7 +521,7 @@ tailwind.config = {
           <span class="w-2 h-2 rounded-full bg-foreground/20"></span>
           <span class="text-xs font-mono text-muted-foreground uppercase tracking-wider">completed</span>
         </div>
-        <span class="font-medium block mb-1">Secondary</span>
+        <span class="font-medium block mb-1">Secondary Education</span>
         <span class="text-sm text-muted-foreground">Vikash Residential School | CBSE · 2018–2020</span>
       </div>
     </div>
@@ -527,9 +529,9 @@ tailwind.config = {
 </section>
 
 <!-- ═══════════════════════════════════════════ -->
-<!-- SECTION 5: CERTIFICATIONS (Metrics layout) -->
+<!-- SECTION 5: TRAINING & CERTIFICATIONS -->
 <!-- ═══════════════════════════════════════════ -->
-<section class="relative py-32 lg:py-40 overflow-hidden">
+<section id="training" aria-labelledby="training-title" class="relative py-32 lg:py-40 overflow-hidden">
   <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
     <div class="grid lg:grid-cols-12 gap-8 mb-20 lg:mb-32">
       <div class="lg:col-span-8 lg:col-start-1">
@@ -538,7 +540,7 @@ tailwind.config = {
             <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>LEARNING
           </span>
         </div>
-        <h2 class="text-6xl md:text-7xl lg:text-[140px] font-display tracking-tight leading-[0.95] reveal">Training &amp;<br/><span class="text-muted-foreground">certifications.</span></h2>
+        <h2 id="training-title" class="text-6xl md:text-7xl lg:text-[140px] font-display tracking-tight leading-[0.95] reveal">Training &amp;<br/><span class="text-muted-foreground">certifications.</span></h2>
       </div>
     </div>
 
@@ -731,24 +733,29 @@ document.addEventListener('DOMContentLoaded', function() {
   // ═══════════════════════════════════════
   // Intersection Observer for Reveal Animations
   // ═══════════════════════════════════════
-  var observerOptions = {
-    root: null,
-    rootMargin: '0px 0px -10% 0px',
-    threshold: 0
-  };
-
-  var observer = new IntersectionObserver(function(entries, obs) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        obs.unobserve(entry.target);
-      }
+  var revealElements = document.querySelectorAll('.reveal, .reveal-left');
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries, obs) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {
+      root: null,
+      rootMargin: '0px 0px -10% 0px',
+      threshold: 0
     });
-  }, observerOptions);
 
-  document.querySelectorAll('.reveal, .reveal-left').forEach(function(el) {
-    observer.observe(el);
-  });
+    revealElements.forEach(function(el) {
+      observer.observe(el);
+    });
+  } else {
+    revealElements.forEach(function(el) {
+      el.classList.add('is-visible');
+    });
+  }
 
   // Force visible on hero immediately in case observer is delayed
   setTimeout(function() {
@@ -848,7 +855,10 @@ const mobileLinks = document.querySelectorAll('.mobile-link');
 if (mobileMenuBtn && mobileMenu) {
   mobileMenuBtn.addEventListener('click', () => {
     mobileMenuBtn.classList.toggle('is-open');
-    if (mobileMenuBtn.classList.contains('is-open')) {
+    const isOpen = mobileMenuBtn.classList.contains('is-open');
+    mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+    mobileMenuBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    if (isOpen) {
       mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
       mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
       document.body.style.overflow = 'hidden'; // Prevent scrolling when menu open
@@ -861,6 +871,8 @@ if (mobileMenuBtn && mobileMenu) {
   mobileLinks.forEach(link => {
     link.addEventListener('click', () => {
       mobileMenuBtn.classList.remove('is-open');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      mobileMenuBtn.setAttribute('aria-label', 'Open navigation menu');
       mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
       mobileMenu.classList.add('opacity-0', 'pointer-events-none');
       document.body.style.overflow = '';
@@ -868,23 +880,25 @@ if (mobileMenuBtn && mobileMenu) {
   });
 }
 
-// Lenis Smooth Scrolling
-const lenis = new window.Lenis({
-  duration: 1.2,
-  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-  direction: 'vertical',
-  gestureDirection: 'vertical',
-  smooth: true,
-  mouseMultiplier: 1,
-  smoothTouch: false,
-  touchMultiplier: 2,
-  infinite: false,
-});
-function raf(time) {
-  lenis.raf(time);
+// Lenis is optional so the page remains usable if its CDN is unavailable.
+if (typeof window.Lenis === 'function') {
+  const lenis = new window.Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    direction: 'vertical',
+    gestureDirection: 'vertical',
+    smooth: true,
+    mouseMultiplier: 1,
+    smoothTouch: false,
+    touchMultiplier: 2,
+    infinite: false,
+  });
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
   requestAnimationFrame(raf);
 }
-requestAnimationFrame(raf);
 
 // Preloader Logic
 let progress = 0;
