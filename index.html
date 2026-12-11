@@ -98,21 +98,23 @@ tailwind.config = {
   /* Preloader */
   #preloader {
     position: fixed; inset: 0; z-index: 99999; background: #000;
-    display: flex; justify-content: center; align-items: center;
+    display: none; justify-content: center; align-items: center;
     transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
   }
+  .js-enabled #preloader { display: flex; }
   #preloader.loaded { transform: translateY(-100%); }
   .loader-text { font-size: 4rem; color: #fff; font-family: 'JetBrains Mono', monospace; font-weight: 200; }
 
   /* Custom Cursor */
   @media (pointer: fine) {
-    body, a, button, input, textarea { cursor: none !important; }
-    .custom-cursor {
+    .js-enabled body, .js-enabled a, .js-enabled button,
+    .js-enabled input, .js-enabled textarea { cursor: none !important; }
+    .js-enabled .custom-cursor {
       position: fixed; top: 0; left: 0; width: 8px; height: 8px;
       background: #eca8d6; border-radius: 50%; pointer-events: none; z-index: 100000;
       transform: translate(-50%, -50%); transition: width 0.3s, height 0.3s, background-color 0.3s, border 0.3s;
     }
-    .custom-cursor.hover { width: 50px; height: 50px; background: rgba(236, 168, 214, 0.1); border: 1px solid rgba(236, 168, 214, 0.5); }
+    .js-enabled .custom-cursor.hover { width: 50px; height: 50px; background: rgba(236, 168, 214, 0.1); border: 1px solid rgba(236, 168, 214, 0.5); }
   }
 
   /* Split Text */
@@ -167,7 +169,6 @@ tailwind.config = {
     article, .timeline > div { break-inside: avoid; }
   }
 </style>
-<script>document.documentElement.classList.add('js-enabled');</script>
 </head>
 
 <body class="font-sans antialiased">
@@ -819,6 +820,8 @@ document.addEventListener('DOMContentLoaded', function() {
       "retina_detect": true
     });
   }
+
+  document.documentElement.classList.add('js-enabled');
 });
 
 // Split Text Logic for Hero
