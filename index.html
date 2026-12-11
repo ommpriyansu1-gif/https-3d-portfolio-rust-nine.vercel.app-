@@ -99,6 +99,16 @@
     opacity: 1;
     transform: scale(1);
   }
+  .unframed-panel {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  #skills .grid.grid-cols-2 > div {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
   header nav[aria-label="Primary navigation"] a[aria-current="page"] {
     color: #fff;
   }
@@ -415,8 +425,8 @@
 
     <!-- Feature Card (full-width) -->
     <div class="grid lg:grid-cols-12 gap-4 lg:gap-6">
-      <div class="lg:col-span-12 relative bg-black border border-foreground/10 min-h-[500px] overflow-hidden group transition-all duration-700 flex reveal" style="transition-delay:300ms">
-        <div class="relative flex-1 p-8 lg:p-12 bg-black">
+      <div class="unframed-panel lg:col-span-12 relative min-h-[500px] overflow-hidden group transition-all duration-700 flex reveal" style="transition-delay:300ms">
+        <div class="relative flex-1 p-8 lg:p-12">
           <div class="relative z-10">
             <span class="font-mono text-sm text-muted-foreground">01</span>
             <h3 class="text-3xl lg:text-4xl font-display mt-4 mb-6 group-hover:translate-x-2 transition-transform duration-500">Currently seeking</h3>
@@ -466,7 +476,7 @@
     <!-- Featured project -->
     <div class="grid gap-4 max-w-3xl">
       <!-- Project 1 -->
-      <div class="relative text-left p-8 lg:p-12 border transition-all duration-500 bg-black border-white/60 reveal" style="transition-delay:0ms">
+      <div class="unframed-panel relative text-left p-8 lg:p-12 transition-all duration-500 reveal" style="transition-delay:0ms">
         <div class="flex items-center gap-4 mb-8">
           <span class="text-4xl font-display text-accent">01</span>
           <div class="flex-1 h-px bg-white/10 overflow-hidden"><div class="h-full bg-accent/50 animate-progress"></div></div>
@@ -505,24 +515,24 @@
 
     <!-- Training and certifications -->
     <div class="grid lg:grid-cols-2 gap-6">
-      <article class="bg-foreground/[0.02] border border-foreground/10 p-8 lg:p-10 reveal">
+      <article class="unframed-panel p-8 lg:p-10 reveal">
         <p class="text-sm text-muted-foreground font-mono mb-3">MoxieTEK · 6-month mentor-guided internship · Jan–Jun 2026</p>
         <h3 class="text-3xl font-display mb-4">Data Science with AI</h3>
         <p class="text-muted-foreground leading-relaxed">Mentor-guided internship and certification in Data Science with AI.</p>
         <a class="inline-block mt-6 text-accent underline underline-offset-4" href="https://lnkd.in/p/dX9k6J3F" target="_blank" rel="noopener noreferrer">View certificate post</a>
       </article>
-      <article class="bg-foreground/[0.02] border border-foreground/10 p-8 lg:p-10 reveal">
+      <article class="unframed-panel p-8 lg:p-10 reveal">
         <p class="text-sm text-muted-foreground font-mono mb-3">Virtual job simulation · Training, not employment</p>
         <h3 class="text-3xl font-display mb-4">Tata GenAI Powered Data Analytics</h3>
         <p class="text-muted-foreground leading-relaxed">Data analytics and applied learning.</p>
         <a class="inline-block mt-6 text-accent underline underline-offset-4" href="https://lnkd.in/p/dy49tiic" target="_blank" rel="noopener noreferrer">View certificate post</a>
       </article>
-      <article class="bg-foreground/[0.02] border border-foreground/10 p-8 lg:p-10 reveal">
+      <article class="unframed-panel p-8 lg:p-10 reveal">
         <p class="text-sm text-muted-foreground font-mono mb-3">Web fundamentals · Certification</p>
         <h3 class="text-3xl font-display mb-4">HTML Certification</h3>
         <a class="inline-block mt-6 text-accent underline underline-offset-4" href="https://lnkd.in/p/d3Z9mGJz" target="_blank" rel="noopener noreferrer">View certificate post</a>
       </article>
-      <article class="bg-foreground/[0.02] border border-foreground/10 p-8 lg:p-10 reveal">
+      <article class="unframed-panel p-8 lg:p-10 reveal">
         <p class="text-sm text-muted-foreground font-mono mb-3">Programming · Certification</p>
         <h3 class="text-3xl font-display mb-4">Python Certification</h3>
         <p class="text-muted-foreground leading-relaxed">Programming fundamentals with Python.</p>
@@ -639,7 +649,7 @@
 
     <!-- Stats Row -->
     <div class="grid lg:grid-cols-3 gap-6">
-      <div class="lg:col-span-2 relative p-8 lg:p-12 border border-foreground/10 bg-foreground/[0.02] overflow-hidden reveal" style="transition-delay:100ms">
+      <div class="unframed-panel lg:col-span-2 relative p-8 lg:p-12 overflow-hidden reveal" style="transition-delay:100ms">
         <!-- Connecting lines animation -->
         <div class="absolute inset-0 opacity-70">
           <svg class="absolute inset-0 w-full h-full" style="pointer-events:none">
@@ -681,11 +691,11 @@
         </div>
       </div>
       <div class="flex flex-col gap-6">
-        <div class="p-8 border border-foreground/10 bg-foreground/[0.02] reveal" style="transition-delay:200ms">
+        <div class="unframed-panel p-8 reveal" style="transition-delay:200ms">
           <span class="text-5xl lg:text-6xl font-display">7.11</span>
           <span class="block text-sm text-muted-foreground mt-2">BCA CGPA (ITER)</span>
         </div>
-        <div class="p-8 border border-foreground/10 bg-foreground/[0.02] reveal" style="transition-delay:300ms">
+        <div class="unframed-panel p-8 reveal" style="transition-delay:300ms">
           <span class="text-5xl lg:text-6xl font-display">MCA</span>
           <span class="block text-sm text-muted-foreground mt-2">First-semester student</span>
         </div>
@@ -694,7 +704,7 @@
 
     <!-- 4 Education Cards -->
     <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 reveal" style="transition-delay:400ms">
-      <div class="p-6 border transition-all duration-300 cursor-default border-foreground/30 bg-foreground/[0.04]">
+      <div class="unframed-panel p-6 transition-all duration-300 cursor-default">
         <div class="flex items-center gap-2 mb-3">
           <span class="w-2 h-2 rounded-full bg-accent"></span>
           <span class="text-xs font-mono text-muted-foreground uppercase tracking-wider">current</span>
@@ -702,7 +712,7 @@
         <span class="font-medium block mb-1">Master of Computer Applications (MCA)</span>
         <span class="text-sm text-muted-foreground">ITER, Siksha ‘O’ Anusandhan University · Bhubaneswar | First-semester student</span>
       </div>
-      <div class="p-6 border transition-all duration-300 cursor-default border-foreground/10">
+      <div class="unframed-panel p-6 transition-all duration-300 cursor-default">
         <div class="flex items-center gap-2 mb-3">
           <span class="w-2 h-2 rounded-full bg-foreground/20"></span>
           <span class="text-xs font-mono text-muted-foreground uppercase tracking-wider">completed</span>
@@ -710,7 +720,7 @@
         <span class="font-medium block mb-1">Bachelor of Computer Applications (BCA)</span>
         <span class="text-sm text-muted-foreground">Siksha ‘O’ Anusandhan University (ITER) | 2022–2025 · 7.11 CGPA</span>
       </div>
-      <div class="p-6 border transition-all duration-300 cursor-default border-foreground/10">
+      <div class="unframed-panel p-6 transition-all duration-300 cursor-default">
         <div class="flex items-center gap-2 mb-3">
           <span class="w-2 h-2 rounded-full bg-foreground/20"></span>
           <span class="text-xs font-mono text-muted-foreground uppercase tracking-wider">completed</span>
@@ -718,7 +728,7 @@
         <span class="font-medium block mb-1">Higher Secondary Education</span>
         <span class="text-sm text-muted-foreground">DAV Public School Unit 8 | CBSE · 2020–2022</span>
       </div>
-      <div class="p-6 border transition-all duration-300 cursor-default border-foreground/10">
+      <div class="unframed-panel p-6 transition-all duration-300 cursor-default">
         <div class="flex items-center gap-2 mb-3">
           <span class="w-2 h-2 rounded-full bg-foreground/20"></span>
           <span class="text-xs font-mono text-muted-foreground uppercase tracking-wider">completed</span>
