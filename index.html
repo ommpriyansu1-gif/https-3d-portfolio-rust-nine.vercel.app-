@@ -116,6 +116,22 @@
   .js-enabled .reveal-left {
     will-change: opacity, transform, filter;
   }
+  @media (max-width: 639px) {
+    .hero-title-line {
+      white-space: normal !important;
+      overflow-wrap: anywhere;
+    }
+    .hero-details {
+      max-width: 100%;
+    }
+    .hero-actions a,
+    .hero-actions button {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       scroll-behavior: auto !important;
@@ -314,10 +330,10 @@
 <!-- ═══════════════════════════════════════════ -->
 <!-- SECTION 1: HERO -->
 <!-- ═══════════════════════════════════════════ -->
-<section class="relative min-h-screen flex flex-col justify-center items-start overflow-hidden bg-black">
+<section aria-label="Introduction" class="motion-section relative min-h-screen flex flex-col justify-center items-start overflow-hidden bg-black">
   <!-- Video Background -->
   <div class="absolute inset-0 z-0 bg-[#0a0a0a]">
-    <video id="bg-video" autoplay muted loop playsinline aria-hidden="true" class="w-full h-full object-cover object-center opacity-80" poster="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Upscaled%20Image%20%2813%29-OQ2DiR3ElVsUg8kTvTL1kC5A3Q6maM.png">
+    <video id="bg-video" muted loop playsinline preload="none" aria-hidden="true" class="w-full h-full object-cover object-center opacity-80" poster="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Upscaled%20Image%20%2813%29-OQ2DiR3ElVsUg8kTvTL1kC5A3Q6maM.png">
       <source src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/bg-hero-0BnFGdr81Ifnj3WbBZoNt1KE4D5DMT.mp4" type="video/mp4"/>
     </video>
     <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent"></div>
@@ -356,8 +372,8 @@
       </div>
       <div class="mb-12">
         <h1 aria-label="PRIYANSU CHHOTARAY, building web solutions" class="text-left text-[clamp(2rem,6vw,7rem)] font-display leading-[0.92] tracking-tight text-white reveal" style="transition-delay:400ms">
-          <span class="block whitespace-nowrap" id="split-name">PRIYANSU CHHOTARAY,</span>
-          <span class="block whitespace-nowrap">building web
+          <span class="hero-title-line block whitespace-nowrap" id="split-name">PRIYANSU CHHOTARAY,</span>
+          <span class="hero-title-line block whitespace-nowrap">building web
             <span class="relative inline-block" id="colorWord">
               <span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(236,168,214);transition:color 0.4s ease">s</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(197,151,235);transition:color 0.4s ease">o</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(158,152,250);transition:color 0.4s ease">l</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(121,205,249);transition:color 0.4s ease">u</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(145,220,188);transition:color 0.4s ease">t</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(230,197,66);transition:color 0.4s ease">i</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(245,181,112);transition:color 0.4s ease">o</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(236,168,214);transition:color 0.4s ease">n</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(197,151,235);transition:color 0.4s ease">s</span>
             </span>
@@ -782,19 +798,25 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Try to force video play just in case browser suspended it
+  // Keep the decorative video off on small screens and outside the viewport.
   var bgVideo = document.getElementById('bg-video');
-  if (bgVideo) {
-    try {
-      var playPromise = bgVideo.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(function(e) {
-          console.warn("Video autoplay prevented:", e);
+  var heroSection = bgVideo && bgVideo.closest('section');
+  var allowBackgroundMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (bgVideo && heroSection && allowBackgroundMotion && 'IntersectionObserver' in window) {
+    var videoObserver = new IntersectionObserver(function(entries) {
+      var isVisible = entries[0].isIntersecting && !document.hidden;
+      if (isVisible) {
+        bgVideo.play().catch(function(error) {
+          console.warn('Background video could not play:', error);
         });
+      } else {
+        bgVideo.pause();
       }
-    } catch(err) {
-      console.warn("Video play error:", err);
-    }
+    }, { threshold: 0.05 });
+    videoObserver.observe(heroSection);
+    document.addEventListener('visibilitychange', function() {
+      if (document.hidden) bgVideo.pause();
+    });
   }
 
   // ═══════════════════════════════════════
