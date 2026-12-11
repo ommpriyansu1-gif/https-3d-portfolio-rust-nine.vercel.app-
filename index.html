@@ -104,6 +104,23 @@
     border: 0 !important;
     box-shadow: none !important;
   }
+  /* The section PNGs have opaque black backgrounds; feather their edges so no rectangle shows against the page while they move. */
+  #about img, #projects img, #skills img, #education img, #contact img {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+                        linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+                linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+    mask-composite: intersect;
+  }
+  #education img {
+    -webkit-mask-image: radial-gradient(circle closest-side, #000 82%, transparent 100%);
+    mask-image: radial-gradient(circle closest-side, #000 82%, transparent 100%);
+  }
+  .js-tilt-glare { display: none !important; }
   #skills .grid.grid-cols-2 > div {
     background: transparent !important;
     border: 0 !important;
@@ -533,9 +550,8 @@
             <p class="text-lg text-muted-foreground leading-relaxed max-w-md text-pretty">I work across React.js, Python, SQL, C++, and HTML5, from responsive interfaces to data work and troubleshooting. Recent hands-on work includes 3D-animated React portfolios deployed on Vercel, the Tata GenAI Powered Data Analytics job simulation, and certifications in HTML and Python.</p>
           </div>
         </div>
-        <div class="hidden lg:block relative w-[42%] shrink-0 overflow-hidden cursor-pointer" data-tilt data-tilt-glare data-tilt-max-glare="0.4" data-tilt-scale="1.02" data-tilt-max="10">
+        <div class="hidden lg:block relative w-[42%] shrink-0 overflow-hidden cursor-pointer" data-tilt data-tilt-scale="1.02" data-tilt-max="10">
           <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Upscaled%20Image%20%2812%29-ng3RrNnsPMJ5CrtOjcPTmhHg01W11q.png" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-center" style="transform:scaleX(-1)"/>
-          <div class="absolute inset-0 bg-gradient-to-r from-black via-transparent to-transparent pointer-events-none"></div>
         </div>
       </div>
     </div>
@@ -564,7 +580,6 @@
       </div>
       <div class="relative h-[320px] lg:h-[640px] overflow-hidden reveal cursor-pointer" style="transition-delay:200ms" data-tilt data-tilt-scale="1.05" data-tilt-max="15">
         <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/tree-uAia6REvB137CQyHFCf0za3O6h2zKO.png" alt="" aria-hidden="true" loading="lazy" class="absolute bottom-0 left-0 w-full h-full object-contain object-bottom"/>
-        <div class="absolute inset-0 bg-gradient-to-r from-[oklch(0.09_0.01_260)] via-transparent to-transparent pointer-events-none"></div>
       </div>
     </div>
 
@@ -716,7 +731,7 @@
       </span>
       <div class="grid lg:grid-cols-[auto_1fr] gap-8 lg:gap-16 items-stretch">
         <div class="w-48 lg:w-72 xl:w-80 shrink-0 reveal cursor-pointer" style="transition-delay:100ms" data-tilt data-tilt-scale="1.1" data-tilt-max="20">
-          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/world-3i68QNWJwmO7W19ztZWbevAwJQHzYL.png" alt="Education globe" loading="lazy" class="w-full h-full object-contain object-center filter drop-shadow-[0_0_30px_rgba(236,168,214,0.3)]"/>
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/world-3i68QNWJwmO7W19ztZWbevAwJQHzYL.png" alt="Education globe" loading="lazy" class="w-full h-full object-contain object-center"/>
         </div>
         <div class="flex flex-col justify-center">
           <h2 class="section-title font-display tracking-tight reveal" style="transition-delay:200ms">Steady<br/><span class="text-muted-foreground">progress.</span></h2>
