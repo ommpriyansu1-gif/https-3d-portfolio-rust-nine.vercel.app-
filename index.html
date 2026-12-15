@@ -238,6 +238,7 @@
     transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .char.is-visible { opacity: 1; transform: translateY(0); }
+  .js-enabled #colorWord > span { opacity: 0; filter: blur(20px); }
 
   /* Lazy image rendering */
   img { content-visibility: auto; }
@@ -280,8 +281,10 @@
     }
     .js-enabled .reveal, .js-enabled .reveal-left {
       opacity: 1 !important;
+      filter: none !important;
       transform: none !important;
     }
+    #about strong { color: #111 !important; }
     section { min-height: 0 !important; padding: 1.25rem 0 !important; }
     h1, h2, h3, p, a, span, time { color: #111 !important; }
     a { text-decoration: none !important; }
@@ -482,7 +485,7 @@
           <span class="hero-title-line block whitespace-nowrap" id="split-name">PRIYANSU CHHOTARAY,</span>
           <span class="hero-title-line block whitespace-nowrap">building web
             <span class="relative inline-block" id="colorWord">
-              <span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(236,168,214);transition:color 0.4s ease">s</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(197,151,235);transition:color 0.4s ease">o</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(158,152,250);transition:color 0.4s ease">l</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(121,205,249);transition:color 0.4s ease">u</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(145,220,188);transition:color 0.4s ease">t</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(230,197,66);transition:color 0.4s ease">i</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(245,181,112);transition:color 0.4s ease">o</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(236,168,214);transition:color 0.4s ease">n</span><span style="display:inline-block;opacity:0;filter:blur(20px);color:rgb(197,151,235);transition:color 0.4s ease">s</span>
+              <span style="display:inline-block;color:rgb(236,168,214);transition:color 0.4s ease">s</span><span style="display:inline-block;color:rgb(197,151,235);transition:color 0.4s ease">o</span><span style="display:inline-block;color:rgb(158,152,250);transition:color 0.4s ease">l</span><span style="display:inline-block;color:rgb(121,205,249);transition:color 0.4s ease">u</span><span style="display:inline-block;color:rgb(145,220,188);transition:color 0.4s ease">t</span><span style="display:inline-block;color:rgb(230,197,66);transition:color 0.4s ease">i</span><span style="display:inline-block;color:rgb(245,181,112);transition:color 0.4s ease">o</span><span style="display:inline-block;color:rgb(236,168,214);transition:color 0.4s ease">n</span><span style="display:inline-block;color:rgb(197,151,235);transition:color 0.4s ease">s</span>
             </span>
           </span>
         </h1>
@@ -1176,8 +1179,22 @@ if (mobileMenuBtn && mobileMenu) {
     });
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && mobileMenuBtn.classList.contains('is-open')) {
+    if (!mobileMenuBtn.classList.contains('is-open')) return;
+    if (event.key === 'Escape') {
       setMobileMenu(false, true);
+      return;
+    }
+    if (event.key === 'Tab') {
+      const focusableItems = mobileMenu.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      const firstItem = focusableItems[0];
+      const lastItem = focusableItems[focusableItems.length - 1];
+      if (event.shiftKey && document.activeElement === firstItem) {
+        event.preventDefault();
+        lastItem.focus();
+      } else if (!event.shiftKey && document.activeElement === lastItem) {
+        event.preventDefault();
+        firstItem.focus();
+      }
     }
   });
   window.addEventListener('resize', () => {
