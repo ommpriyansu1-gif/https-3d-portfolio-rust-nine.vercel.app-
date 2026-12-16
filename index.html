@@ -322,7 +322,7 @@
   @media (min-width: 1024px) {
     .section-head { margin-bottom: 6rem; }
   }
-  @media (max-width: 767px) {
+  @media (max-width: 1023px) {
     .section-head { margin-bottom: 2.75rem; }
     .section-title {
       font-size: clamp(2.5rem, 10.5vw, 4rem);
@@ -344,7 +344,7 @@
     #mobile-menu > div { gap: 1rem; margin-top: 0.75rem; }
     #mobile-menu > div a { display: inline-flex; min-height: 44px; align-items: center; }
   }
-  @media (max-height: 640px) and (max-width: 767px) {
+  @media (max-height: 640px) and (max-width: 1023px) {
     #mobile-menu { gap: 0.5rem; padding-block: 1rem; }
     .mobile-link { font-size: clamp(1.75rem, 6vw, 2.125rem) !important; }
   }
@@ -493,7 +493,7 @@
         <span class="font-display tracking-tight transition-all duration-500 text-2xl text-white">PRIYANSU</span>
         <span class="font-mono transition-all duration-500 text-xs mt-1 text-white/60">©</span>
       </a>
-      <div class="hidden md:flex items-center gap-12">
+      <div class="hidden lg:flex items-center gap-12">
         <a href="#about" class="text-sm transition-colors duration-300 relative group text-white/70 hover:text-white">About<span class="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full bg-white"></span></a>
         <a href="#projects" class="text-sm transition-colors duration-300 relative group text-white/70 hover:text-white">Projects<span class="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full bg-white"></span></a>
         <a href="#training" class="text-sm transition-colors duration-300 relative group text-white/70 hover:text-white">Training<span class="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full bg-white"></span></a>
@@ -501,12 +501,12 @@
         <a href="#education" class="text-sm transition-colors duration-300 relative group text-white/70 hover:text-white">Education<span class="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full bg-white"></span></a>
         <a href="#contact" class="text-sm transition-colors duration-300 relative group text-white/70 hover:text-white">Contact<span class="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full bg-white"></span></a>
       </div>
-      <div class="hidden md:flex items-center gap-4">
+      <div class="hidden lg:flex items-center gap-4">
         <a href="https://github.com/ommpriyansu1-gif" target="_blank" rel="noopener noreferrer" class="transition-all duration-500 text-sm text-white/70 hover:text-white">GitHub</a>
         <a href="https://linkedin.com/in/priyansu-chhotaray" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium rounded-full transition-all duration-500 bg-white hover:bg-white/90 text-black px-6 h-8">LinkedIn</a>
       </div>
       <!-- Hamburger Menu (Mobile) -->
-      <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden relative flex flex-col justify-center gap-1.5 z-[60] w-8 h-8 group focus:outline-none">
+      <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-controls="mobile-menu" aria-expanded="false" class="lg:hidden relative flex flex-col justify-center gap-1.5 z-[60] w-8 h-8 group focus:outline-none">
         <span class="w-full h-[2px] bg-white transition-all duration-300"></span>
         <span class="w-full h-[2px] bg-white transition-all duration-300"></span>
         <span class="w-full h-[2px] bg-white transition-all duration-300"></span>
@@ -565,8 +565,8 @@
   </div>
 
   <!-- Hero Content -->
-  <div class="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 py-32 lg:py-40">
-    <div class="lg:max-w-[55%]">
+  <div class="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 py-24 sm:py-28 lg:py-40">
+    <div class="lg:max-w-[72%]">
       <div class="mb-8 reveal" style="transition-delay:200ms">
         <span class="inline-flex items-center gap-3 text-sm font-mono text-white/60">
           <span class="w-8 h-px bg-white/30"></span>Entry-Level Web Developer
@@ -624,7 +624,7 @@
 <!-- ═══════════════════════════════════════════ -->
 <!-- SECTION 2: ABOUT ME (Capabilities layout) -->
 <!-- ═══════════════════════════════════════════ -->
-<section id="about" class="motion-section relative py-24 lg:py-32 overflow-hidden">
+<section id="about" class="motion-section relative py-16 sm:py-20 lg:py-32 overflow-hidden">
   <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
     <!-- Section Header -->
     <div class="relative section-head">
@@ -643,8 +643,8 @@
 
     <!-- Feature Card (full-width) -->
     <div class="grid lg:grid-cols-12 gap-4 lg:gap-6">
-      <div class="unframed-panel lg:col-span-12 relative min-h-[500px] overflow-hidden group transition-all duration-700 flex reveal" style="transition-delay:300ms">
-        <div class="relative flex-1 p-8 lg:p-12">
+      <div class="unframed-panel lg:col-span-12 relative min-h-0 lg:min-h-[500px] overflow-hidden group transition-all duration-700 flex flex-col lg:flex-row reveal" style="transition-delay:300ms">
+        <div class="relative flex-1 p-4 sm:p-6 lg:p-12">
           <div class="relative z-10">
             <span class="font-mono text-sm text-muted-foreground">Now</span>
             <h3 class="text-3xl lg:text-4xl font-display mt-4 mb-6 group-hover:translate-x-2 transition-transform duration-500">Currently seeking</h3>
@@ -656,8 +656,8 @@
             <p class="text-lg text-muted-foreground leading-relaxed max-w-md text-pretty">I work across React.js, Python, SQL, C++, and HTML5, from responsive interfaces to data work and troubleshooting. Recent hands-on work includes 3D-animated React portfolios deployed on Vercel, the Tata GenAI Powered Data Analytics job simulation, and certifications in HTML and Python.</p>
           </div>
         </div>
-        <div class="hidden lg:block relative w-[42%] shrink-0 overflow-hidden cursor-pointer" data-tilt data-tilt-scale="1.02" data-tilt-max="10">
-          <img src="./assets/section-images/about.png" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-center" style="transform:scaleX(-1)"/>
+        <div class="relative w-full h-48 sm:h-56 lg:h-auto lg:w-[42%] shrink-0 overflow-hidden rounded-xl lg:rounded-none cursor-pointer" data-tilt data-tilt-scale="1.02" data-tilt-max="10">
+          <img src="./assets/section-images/about.png" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 w-full h-full object-contain object-center" style="transform:scaleX(-1)"/>
         </div>
       </div>
     </div>
@@ -667,7 +667,7 @@
 <!-- ═══════════════════════════════════════════ -->
 <!-- SECTION 3: PROJECTS (Process layout) -->
 <!-- ═══════════════════════════════════════════ -->
-<section id="projects" class="motion-section relative py-24 lg:py-32 bg-[oklch(0.09_0.01_260)] text-white overflow-hidden">
+<section id="projects" class="motion-section relative py-16 sm:py-20 lg:py-32 bg-[oklch(0.09_0.01_260)] text-white overflow-hidden">
   <div class="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-white/[0.02] blur-[100px] pointer-events-none"></div>
   <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
     <!-- Header + Tree Image -->
@@ -684,7 +684,7 @@
           <span class="block text-white/10">Learn.</span>
         </h2>
       </div>
-      <div class="relative h-[320px] lg:h-[640px] overflow-hidden reveal cursor-pointer" style="transition-delay:200ms" data-tilt data-tilt-scale="1.05" data-tilt-max="15">
+      <div class="relative h-56 sm:h-72 md:h-96 lg:h-[640px] overflow-hidden reveal cursor-pointer" style="transition-delay:200ms" data-tilt data-tilt-scale="1.05" data-tilt-max="15">
         <img src="./assets/section-images/projects.png" alt="" aria-hidden="true" loading="lazy" class="absolute bottom-0 left-0 w-full h-full object-contain object-bottom"/>
       </div>
     </div>
@@ -692,7 +692,7 @@
     <!-- Featured project -->
     <div class="grid gap-4 max-w-3xl">
       <!-- Project 1 -->
-      <div class="unframed-panel relative text-left p-8 lg:p-12 transition-all duration-500 reveal" style="transition-delay:0ms">
+      <div class="unframed-panel relative text-left p-4 sm:p-6 lg:p-12 transition-all duration-500 reveal" style="transition-delay:0ms">
         <div class="flex items-center gap-4 mb-8">
           <span class="text-4xl font-display text-accent">01</span>
           <div class="flex-1 h-px bg-white/10 overflow-hidden"><div class="h-full bg-accent/50 animate-progress"></div></div>
@@ -719,7 +719,7 @@
 <!-- ═══════════════════════════════════════════ -->
 <!-- SECTION 4: TRAINING & CERTIFICATIONS -->
 <!-- ═══════════════════════════════════════════ -->
-<section id="training" aria-labelledby="training-title" class="motion-section relative py-24 lg:py-32 overflow-hidden">
+<section id="training" aria-labelledby="training-title" class="motion-section relative py-16 sm:py-20 lg:py-32 overflow-hidden">
   <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
     <div class="section-head">
       <span class="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
@@ -730,25 +730,25 @@
 
     <!-- Training and certifications -->
     <div class="grid lg:grid-cols-2 gap-6">
-      <article class="unframed-panel stack-card p-8 lg:p-10 reveal">
+      <article class="unframed-panel stack-card p-4 sm:p-6 lg:p-10 reveal">
         <p class="text-sm text-muted-foreground font-mono mb-3">MoxieTEK · Internship · Jan–Jun 2026</p>
         <h3 class="text-3xl font-display mb-4 text-balance">Data Science with AI</h3>
         <p class="text-muted-foreground leading-relaxed text-pretty">Six-month, mentor-guided internship and certification in data science with AI.</p>
         <a class="self-start text-accent underline underline-offset-4" href="https://lnkd.in/p/dX9k6J3F" target="_blank" rel="noopener noreferrer">View certificate<span class="sr-only"> for Data Science with AI (opens in a new tab)</span></a>
       </article>
-      <article class="unframed-panel stack-card p-8 lg:p-10 reveal">
+      <article class="unframed-panel stack-card p-4 sm:p-6 lg:p-10 reveal">
         <p class="text-sm text-muted-foreground font-mono mb-3">Tata · Virtual job simulation</p>
         <h3 class="text-3xl font-display mb-4 text-balance">GenAI Powered Data Analytics</h3>
         <p class="text-muted-foreground leading-relaxed text-pretty">Practical data analytics tasks using generative AI tools. A training simulation, not employment.</p>
         <a class="self-start text-accent underline underline-offset-4" href="https://lnkd.in/p/dy49tiic" target="_blank" rel="noopener noreferrer">View certificate<span class="sr-only"> for Tata GenAI Powered Data Analytics (opens in a new tab)</span></a>
       </article>
-      <article class="unframed-panel stack-card p-8 lg:p-10 reveal">
+      <article class="unframed-panel stack-card p-4 sm:p-6 lg:p-10 reveal">
         <p class="text-sm text-muted-foreground font-mono mb-3">Web fundamentals · Certification</p>
         <h3 class="text-3xl font-display mb-4 text-balance">HTML Certification</h3>
         <p class="text-muted-foreground leading-relaxed text-pretty">Web fundamentals with HTML: page structure, semantic markup, and layout.</p>
         <a class="self-start text-accent underline underline-offset-4" href="https://lnkd.in/p/d3Z9mGJz" target="_blank" rel="noopener noreferrer">View certificate<span class="sr-only"> for HTML Certification (opens in a new tab)</span></a>
       </article>
-      <article class="unframed-panel stack-card p-8 lg:p-10 reveal">
+      <article class="unframed-panel stack-card p-4 sm:p-6 lg:p-10 reveal">
         <p class="text-sm text-muted-foreground font-mono mb-3">Programming · Certification</p>
         <h3 class="text-3xl font-display mb-4 text-balance">Python Certification</h3>
         <p class="text-muted-foreground leading-relaxed text-pretty">Programming fundamentals with Python.</p>
@@ -760,7 +760,7 @@
 <!-- ═══════════════════════════════════════════ -->
 <!-- SECTION 5: SKILLS (Integrations layout) -->
 <!-- ═══════════════════════════════════════════ -->
-<section id="skills" class="motion-section relative py-24 lg:py-32 overflow-hidden">
+<section id="skills" class="motion-section relative py-16 sm:py-20 lg:py-32 overflow-hidden">
   <div class="relative z-10 px-6 text-center">
     <span class="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6 justify-center reveal">
       <span class="w-12 h-px bg-foreground/30"></span>Skills<span class="w-12 h-px bg-foreground/30"></span>
@@ -770,56 +770,56 @@
   </div>
 
   <!-- Connection Image -->
-  <div class="relative w-full h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px] -mt-8 lg:-mt-16 reveal animate-levitate cursor-pointer" style="transition-delay:300ms" data-tilt data-tilt-max="4" data-tilt-speed="1000" data-tilt-perspective="1500" data-tilt-scale="1.03">
-    <img src="./assets/section-images/skills.png" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-center opacity-90"/>
+  <div class="relative w-full h-44 sm:h-56 md:h-72 lg:h-96 xl:h-[36rem] -mt-4 sm:-mt-8 lg:-mt-16 reveal animate-levitate cursor-pointer" style="transition-delay:300ms" data-tilt data-tilt-max="4" data-tilt-speed="1000" data-tilt-perspective="1500" data-tilt-scale="1.03">
+    <img src="./assets/section-images/skills.png" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 w-full h-full object-contain object-center opacity-90"/>
   </div>
 
   <!-- Skills Grid -->
   <div class="relative z-10 mt-0 lg:-mt-24 max-w-[1400px] mx-auto px-6 lg:px-12">
     <ul class="grid grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Skills">
-      <li class="group relative overflow-hidden p-6 lg:p-8 transition-all duration-500 cursor-default reveal">
+      <li class="group relative overflow-hidden p-4 sm:p-6 lg:p-8 transition-all duration-500 cursor-default reveal">
         <span class="absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 bg-foreground/10 text-muted-foreground">Framework</span>
         <div class="w-10 h-10 mb-6 flex items-center text-foreground/60 text-xl font-bold font-mono" aria-hidden="true">JSX</div>
         <span class="font-medium block text-balance">React.js</span>
         <div class="absolute bottom-0 left-0 right-0 h-px bg-foreground/20 overflow-hidden"><div class="h-full bg-foreground transition-all duration-500 w-0 group-hover:w-full"></div></div>
       </li>
-      <li class="group relative overflow-hidden p-6 lg:p-8 transition-all duration-500 cursor-default reveal">
+      <li class="group relative overflow-hidden p-4 sm:p-6 lg:p-8 transition-all duration-500 cursor-default reveal">
         <span class="absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 bg-foreground/10 text-muted-foreground">Language</span>
         <div class="w-10 h-10 mb-6 flex items-center text-foreground/60 text-xl font-bold font-mono" aria-hidden="true">PY</div>
         <span class="font-medium block text-balance">Python</span>
         <div class="absolute bottom-0 left-0 right-0 h-px bg-foreground/20 overflow-hidden"><div class="h-full bg-foreground transition-all duration-500 w-0 group-hover:w-full"></div></div>
       </li>
-      <li class="group relative overflow-hidden p-6 lg:p-8 transition-all duration-500 cursor-default reveal">
+      <li class="group relative overflow-hidden p-4 sm:p-6 lg:p-8 transition-all duration-500 cursor-default reveal">
         <span class="absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 bg-foreground/10 text-muted-foreground">Web</span>
         <div class="w-10 h-10 mb-6 flex items-center text-foreground/60 text-xl font-bold font-mono" aria-hidden="true">&lt;/&gt;</div>
         <span class="font-medium block text-balance">HTML5 &amp; Web Design</span>
         <div class="absolute bottom-0 left-0 right-0 h-px bg-foreground/20 overflow-hidden"><div class="h-full bg-foreground transition-all duration-500 w-0 group-hover:w-full"></div></div>
       </li>
-      <li class="group relative overflow-hidden p-6 lg:p-8 transition-all duration-500 cursor-default reveal">
+      <li class="group relative overflow-hidden p-4 sm:p-6 lg:p-8 transition-all duration-500 cursor-default reveal">
         <span class="absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 bg-foreground/10 text-muted-foreground">Database</span>
         <div class="w-10 h-10 mb-6 flex items-center text-foreground/60 text-xl font-bold font-mono" aria-hidden="true">SQL</div>
         <span class="font-medium block text-balance">SQL</span>
         <div class="absolute bottom-0 left-0 right-0 h-px bg-foreground/20 overflow-hidden"><div class="h-full bg-foreground transition-all duration-500 w-0 group-hover:w-full"></div></div>
       </li>
-      <li class="group relative overflow-hidden p-6 lg:p-8 transition-all duration-500 cursor-default reveal">
+      <li class="group relative overflow-hidden p-4 sm:p-6 lg:p-8 transition-all duration-500 cursor-default reveal">
         <span class="absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 bg-foreground/10 text-muted-foreground">Language</span>
         <div class="w-10 h-10 mb-6 flex items-center text-foreground/60 text-xl font-bold font-mono" aria-hidden="true">C++</div>
         <span class="font-medium block text-balance">C++</span>
         <div class="absolute bottom-0 left-0 right-0 h-px bg-foreground/20 overflow-hidden"><div class="h-full bg-foreground transition-all duration-500 w-0 group-hover:w-full"></div></div>
       </li>
-      <li class="group relative overflow-hidden p-6 lg:p-8 transition-all duration-500 cursor-default reveal">
+      <li class="group relative overflow-hidden p-4 sm:p-6 lg:p-8 transition-all duration-500 cursor-default reveal">
         <span class="absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 bg-foreground/10 text-muted-foreground">Analytics</span>
         <div class="w-10 h-10 mb-6 flex items-center text-foreground/60 text-xl font-bold font-mono" aria-hidden="true">DATA</div>
         <span class="font-medium block text-balance">Data Analysis</span>
         <div class="absolute bottom-0 left-0 right-0 h-px bg-foreground/20 overflow-hidden"><div class="h-full bg-foreground transition-all duration-500 w-0 group-hover:w-full"></div></div>
       </li>
-      <li class="group relative overflow-hidden p-6 lg:p-8 transition-all duration-500 cursor-default reveal">
+      <li class="group relative overflow-hidden p-4 sm:p-6 lg:p-8 transition-all duration-500 cursor-default reveal">
         <span class="absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 bg-foreground/10 text-muted-foreground">AI</span>
         <div class="w-10 h-10 mb-6 flex items-center text-foreground/60 text-xl font-bold font-mono" aria-hidden="true">GEN</div>
         <span class="font-medium block text-balance">Generative AI</span>
         <div class="absolute bottom-0 left-0 right-0 h-px bg-foreground/20 overflow-hidden"><div class="h-full bg-foreground transition-all duration-500 w-0 group-hover:w-full"></div></div>
       </li>
-      <li class="group relative overflow-hidden p-6 lg:p-8 transition-all duration-500 cursor-default reveal">
+      <li class="group relative overflow-hidden p-4 sm:p-6 lg:p-8 transition-all duration-500 cursor-default reveal">
         <span class="absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 bg-foreground/10 text-muted-foreground">Support</span>
         <div class="w-10 h-10 mb-6 flex items-center text-foreground/60 text-xl font-bold font-mono" aria-hidden="true">IT</div>
         <span class="font-medium block text-balance">IT Support &amp; Networking</span>
@@ -832,7 +832,7 @@
 <!-- ═══════════════════════════════════════════ -->
 <!-- SECTION 6: EDUCATION (Infra layout) -->
 <!-- ═══════════════════════════════════════════ -->
-<section id="education" class="motion-section relative py-24 lg:py-32 overflow-hidden">
+<section id="education" class="motion-section relative py-16 sm:py-20 lg:py-32 overflow-hidden">
   <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
     <div class="section-head">
       <span class="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6 reveal">
@@ -949,7 +949,7 @@
 <!-- ═══════════════════════════════════════════ -->
 <!-- SECTION 7: CONTACT / FOOTER -->
 <!-- ═══════════════════════════════════════════ -->
-<section id="contact" aria-labelledby="contact-title" class="motion-section relative py-24 lg:py-32 bg-black text-white overflow-hidden">
+<section id="contact" aria-labelledby="contact-title" class="motion-section relative py-16 sm:py-20 lg:py-32 bg-black text-white overflow-hidden">
   <div class="absolute inset-0" aria-hidden="true">
     <img src="./assets/section-images/contact.png" alt="" loading="lazy" class="w-full h-full object-cover opacity-20"/>
     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/85 to-black/70"></div>
@@ -1321,7 +1321,7 @@ if (mobileMenuBtn && mobileMenu) {
     }
   });
   window.addEventListener('resize', () => {
-    if (window.innerWidth >= 768 && mobileMenuBtn.classList.contains('is-open')) {
+    if (window.innerWidth >= 1024 && mobileMenuBtn.classList.contains('is-open')) {
       setMobileMenu(false);
     }
   });
