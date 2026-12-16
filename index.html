@@ -305,11 +305,21 @@
   .text-balance { text-wrap: balance; }
   .text-pretty { text-wrap: pretty; }
 
-  .section-head { margin-bottom: 4rem; }
+  .section-head { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
   .section-title {
-    font-size: clamp(2.75rem, 10vw, 8rem);
-    line-height: 0.92;
+    font-size: clamp(2.75rem, 7.5vw, 7rem);
+    line-height: 0.95;
     text-wrap: balance;
+  }
+  .hero-kicker, .section-kicker {
+    font-size: 0.875rem;
+    line-height: 1.45;
+    letter-spacing: 0.08em;
+  }
+  .hero-kicker { white-space: nowrap; letter-spacing: 0.02em; }
+  .hero-kicker > span, .section-kicker > span {
+    flex: 0 0 2rem;
+    width: 2rem;
   }
   .motion-section:not(:first-of-type) {
     border-top: 1px solid rgba(250, 250, 250, 0.055);
@@ -320,12 +330,12 @@
   #contact { z-index: 41; }
   .motion-section[id] { scroll-margin-top: 5rem; }
   @media (min-width: 1024px) {
-    .section-head { margin-bottom: 6rem; }
+    .section-head { margin-bottom: 4.5rem; }
   }
   @media (max-width: 1023px) {
     .section-head { margin-bottom: 2.75rem; }
     .section-title {
-      font-size: clamp(2.5rem, 10.5vw, 4rem);
+      font-size: clamp(2.5rem, 8.2vw, 4.5rem);
       line-height: 0.98;
     }
     #mobile-menu {
@@ -568,12 +578,12 @@
   <div class="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 py-24 sm:py-28 lg:py-40">
     <div class="lg:max-w-[72%]">
       <div class="mb-8 reveal" style="transition-delay:200ms">
-        <span class="inline-flex items-center gap-3 text-sm font-mono text-white/60">
+        <span class="hero-kicker inline-flex items-center gap-3 text-sm font-mono text-white/60">
           <span class="w-8 h-px bg-white/30"></span>Entry-Level Web Developer
         </span>
       </div>
       <div class="mb-12">
-        <h1 aria-label="PRIYANSU CHHOTARAY, building web solutions" class="text-left text-[clamp(2rem,6vw,7rem)] font-display leading-[0.92] tracking-tight text-white reveal" style="transition-delay:400ms">
+        <h1 aria-label="PRIYANSU CHHOTARAY, building web solutions" class="text-left text-[clamp(2rem,5.6vw,6.5rem)] font-display leading-[0.94] tracking-tight text-white reveal" style="transition-delay:400ms">
           <span class="hero-title-line block whitespace-nowrap" id="split-name">PRIYANSU CHHOTARAY,</span>
           <span class="hero-title-line block whitespace-nowrap">building web
             <span class="relative inline-block" id="colorWord">
@@ -630,7 +640,7 @@
     <div class="relative section-head">
       <div class="grid lg:grid-cols-12 gap-8 items-end">
         <div class="lg:col-span-7">
-          <span class="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
+          <span class="section-kicker inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
             <span class="w-12 h-px bg-foreground/30"></span>About
           </span>
           <h2 class="section-title font-display tracking-tight reveal">Motivated<br/><span class="text-muted-foreground">learner.</span></h2>
@@ -674,7 +684,7 @@
     <div class="relative mb-0 lg:mb-0 grid lg:grid-cols-2 gap-4 lg:gap-12 items-end">
       <div class="overflow-hidden pb-0 lg:pb-32">
         <div class="reveal-left" style="transition-delay:0ms">
-          <span class="inline-flex items-center gap-3 text-sm font-mono text-white/40 mb-6">
+          <span class="section-kicker inline-flex items-center gap-3 text-sm font-mono text-white/40 mb-6">
             <span class="w-12 h-px bg-white/20"></span>Projects
           </span>
         </div>
@@ -722,7 +732,7 @@
 <section id="training" aria-labelledby="training-title" class="motion-section relative py-16 sm:py-20 lg:py-32 overflow-hidden">
   <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
     <div class="section-head">
-      <span class="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
+      <span class="section-kicker inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
         <span class="w-12 h-px bg-foreground/30"></span>Training
       </span>
       <h2 id="training-title" class="section-title font-display tracking-tight reveal">Training &amp;<br/><span class="text-muted-foreground">certifications.</span></h2>
@@ -762,7 +772,7 @@
 <!-- ═══════════════════════════════════════════ -->
 <section id="skills" class="motion-section relative py-16 sm:py-20 lg:py-32 overflow-hidden">
   <div class="relative z-10 px-6 text-center">
-    <span class="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6 justify-center reveal">
+    <span class="section-kicker inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6 justify-center reveal">
       <span class="w-12 h-px bg-foreground/30"></span>Skills<span class="w-12 h-px bg-foreground/30"></span>
     </span>
     <h2 class="section-title font-display tracking-tight reveal" style="transition-delay:100ms">Skills in<br/><span class="text-muted-foreground">practice.</span></h2>
@@ -835,7 +845,7 @@
 <section id="education" class="motion-section relative py-16 sm:py-20 lg:py-32 overflow-hidden">
   <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
     <div class="section-head">
-      <span class="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6 reveal">
+      <span class="section-kicker inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6 reveal">
         <span class="w-12 h-px bg-foreground/30"></span>Education
       </span>
       <div class="grid lg:grid-cols-[auto_1fr] gap-8 lg:gap-16 items-stretch">
@@ -957,7 +967,7 @@
   <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
     <div class="contact-layout">
       <div class="reveal">
-        <span class="inline-flex items-center gap-3 text-sm font-mono text-white/50 mb-6">
+        <span class="section-kicker inline-flex items-center gap-3 text-sm font-mono text-white/50 mb-6">
           <span class="w-8 h-px bg-white/30" aria-hidden="true"></span>Contact
         </span>
         <h2 id="contact-title" class="section-title font-display tracking-tight mb-6">Let&apos;s<br/><span class="text-white/45">talk.</span></h2>
