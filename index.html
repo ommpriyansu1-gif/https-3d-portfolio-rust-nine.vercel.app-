@@ -311,8 +311,42 @@
     line-height: 0.92;
     text-wrap: balance;
   }
+  .motion-section:not(:first-of-type) {
+    border-top: 1px solid rgba(250, 250, 250, 0.055);
+  }
+  #about, #training, #skills, #education {
+    background-color: rgba(250, 250, 250, 0.012);
+  }
+  #contact { z-index: 41; }
+  .motion-section[id] { scroll-margin-top: 5rem; }
   @media (min-width: 1024px) {
     .section-head { margin-bottom: 6rem; }
+  }
+  @media (max-width: 767px) {
+    .section-head { margin-bottom: 2.75rem; }
+    .section-title {
+      font-size: clamp(2.5rem, 10.5vw, 4rem);
+      line-height: 0.98;
+    }
+    #mobile-menu {
+      gap: 1.125rem;
+      padding-block: 5rem;
+      overflow-y: auto;
+    }
+    .mobile-link {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      font-size: clamp(1.875rem, 7vw, 2.375rem) !important;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+    #mobile-menu > div { gap: 1rem; margin-top: 0.75rem; }
+    #mobile-menu > div a { display: inline-flex; min-height: 44px; align-items: center; }
+  }
+  @media (max-height: 640px) and (max-width: 767px) {
+    #mobile-menu { gap: 0.5rem; padding-block: 1rem; }
+    .mobile-link { font-size: clamp(1.75rem, 6vw, 2.125rem) !important; }
   }
 
   /* Blur lives on a pseudo-element: backdrop-filter on the header itself would trap the fixed mobile menu inside it. */
@@ -367,6 +401,64 @@
   }
   .contact-link:hover { color: #eca8d6; border-color: rgba(236, 168, 214, 0.6); }
   .contact-link .contact-value { text-align: right; overflow-wrap: anywhere; }
+  .contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: clamp(2.5rem, 7vw, 6rem);
+    max-width: 1100px;
+    margin-inline: auto;
+    text-align: left;
+  }
+  .contact-intro { max-width: 36rem; margin: 0 0 1.5rem; color: var(--muted-foreground); }
+  .contact-details { max-width: none; margin: 1.5rem 0 0; }
+  .contact-form {
+    display: grid;
+    gap: 1.125rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid rgba(250, 250, 250, 0.12);
+    border-radius: 1rem;
+    background: rgba(250, 250, 250, 0.025);
+    text-align: left;
+  }
+  .contact-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .contact-field { display: grid; gap: 0.5rem; min-width: 0; }
+  .contact-field label { color: rgba(250, 250, 250, 0.78); font-size: 0.8125rem; font-weight: 500; }
+  .contact-field input, .contact-field textarea {
+    width: 100%;
+    min-height: 3rem;
+    border: 1px solid rgba(250, 250, 250, 0.16);
+    border-radius: 0.75rem;
+    background: rgba(9, 9, 11, 0.78);
+    color: var(--foreground);
+    padding: 0.75rem 0.875rem;
+    font: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .contact-field textarea { min-height: 10rem; resize: vertical; line-height: 1.55; }
+  .contact-field input::placeholder, .contact-field textarea::placeholder { color: rgba(250, 250, 250, 0.42); }
+  .contact-field input:focus-visible, .contact-field textarea:focus-visible {
+    outline: 2px solid #eca8d6;
+    outline-offset: 2px;
+    border-color: #eca8d6;
+    background: rgba(9, 9, 11, 0.96);
+  }
+  .contact-form-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .contact-status { min-height: 1.5rem; margin: 0; color: var(--muted-foreground); font-size: 0.8125rem; line-height: 1.5; }
+  .contact-status[data-state="success"] { color: #fafafa; }
+  .contact-status[data-state="error"] { color: #eca8d6; }
+  .contact-submit { min-height: 3rem; flex: 0 0 auto; }
+  .contact-submit:disabled { cursor: wait; opacity: 0.7; }
+  .contact-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  @media (max-width: 639px) {
+    .contact-layout { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+    .contact-form-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 420px) {
+    .contact-form-footer { align-items: stretch; flex-direction: column; }
+    .contact-submit { align-self: flex-start; }
+  }
 
   @media (pointer: fine) {
     .js-enabled .custom-cursor { opacity: 0; }
@@ -858,22 +950,53 @@
 <!-- SECTION 7: CONTACT / FOOTER -->
 <!-- ═══════════════════════════════════════════ -->
 <section id="contact" aria-labelledby="contact-title" class="motion-section relative py-24 lg:py-32 bg-black text-white overflow-hidden">
-  <div class="absolute inset-0">
-    <img src="./assets/section-images/contact.png" alt="" aria-hidden="true" loading="lazy" class="w-full h-full object-cover opacity-30"/>
-    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent"></div>
+  <div class="absolute inset-0" aria-hidden="true">
+    <img src="./assets/section-images/contact.png" alt="" loading="lazy" class="w-full h-full object-cover opacity-20"/>
+    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/85 to-black/70"></div>
   </div>
-  <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 text-center">
-    <span class="inline-flex items-center gap-3 text-sm font-mono text-white/40 mb-6 justify-center reveal">
-      <span class="w-12 h-px bg-white/20"></span>Contact<span class="w-12 h-px bg-white/20"></span>
-    </span>
-    <h2 id="contact-title" class="section-title font-display tracking-tight mb-8 reveal">Let&apos;s<br/><span class="text-white/40">connect.</span></h2>
-    <p class="text-lg text-white/60 leading-relaxed max-w-lg mx-auto mb-12 text-pretty reveal" style="transition-delay:100ms">Open to internships, entry-level roles, freelance work, and collaborations. Email is the fastest way to reach me.</p>
-    <ul class="max-w-xl mx-auto flex flex-col text-left reveal" style="transition-delay:200ms" aria-label="Contact details">
-      <li><a class="contact-link" href="mailto:ommpriyansu1@gmail.com"><span class="font-mono text-xs uppercase tracking-wider text-white/50">Email</span><span class="contact-value">ommpriyansu1@gmail.com</span></a></li>
-      <li><a class="contact-link" href="tel:+917008696705"><span class="font-mono text-xs uppercase tracking-wider text-white/50">Phone</span><span class="contact-value">+91 70086 96705</span></a></li>
-      <li><a class="contact-link" href="https://www.linkedin.com/in/priyansu-chhotaray" target="_blank" rel="noopener noreferrer"><span class="font-mono text-xs uppercase tracking-wider text-white/50">LinkedIn</span><span class="contact-value">priyansu-chhotaray<span class="sr-only"> (opens in a new tab)</span></span></a></li>
-      <li><a class="contact-link" href="https://github.com/ommpriyansu1-gif" target="_blank" rel="noopener noreferrer"><span class="font-mono text-xs uppercase tracking-wider text-white/50">GitHub</span><span class="contact-value">ommpriyansu1-gif<span class="sr-only"> (opens in a new tab)</span></span></a></li>
-    </ul>
+  <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="contact-layout">
+      <div class="reveal">
+        <span class="inline-flex items-center gap-3 text-sm font-mono text-white/50 mb-6">
+          <span class="w-8 h-px bg-white/30" aria-hidden="true"></span>Contact
+        </span>
+        <h2 id="contact-title" class="section-title font-display tracking-tight mb-6">Let&apos;s<br/><span class="text-white/45">talk.</span></h2>
+        <p class="contact-intro text-lg leading-relaxed text-pretty">Have a project, role, or idea in mind? Send a few details and I&apos;ll follow up by email.</p>
+        <ul class="contact-details flex flex-col reveal" style="transition-delay:100ms" aria-label="Other ways to get in touch">
+          <li><a class="contact-link" href="mailto:ommpriyansu1@gmail.com"><span class="font-mono text-xs uppercase tracking-wider text-white/50">Email</span><span class="contact-value">ommpriyansu1@gmail.com</span></a></li>
+          <li><a class="contact-link" href="tel:+917008696705"><span class="font-mono text-xs uppercase tracking-wider text-white/50">Phone</span><span class="contact-value">+91 70086 96705</span></a></li>
+          <li><a class="contact-link" href="https://www.linkedin.com/in/priyansu-chhotaray" target="_blank" rel="noopener noreferrer"><span class="font-mono text-xs uppercase tracking-wider text-white/50">LinkedIn</span><span class="contact-value">priyansu-chhotaray<span class="sr-only"> (opens in a new tab)</span></span></a></li>
+          <li><a class="contact-link" href="https://github.com/ommpriyansu1-gif" target="_blank" rel="noopener noreferrer"><span class="font-mono text-xs uppercase tracking-wider text-white/50">GitHub</span><span class="contact-value">ommpriyansu1-gif<span class="sr-only"> (opens in a new tab)</span></span></a></li>
+        </ul>
+      </div>
+      <form id="contact-form" class="contact-form reveal" action="/api/contact" method="post" aria-label="Send a contact message" style="transition-delay:150ms">
+        <div class="contact-form-grid">
+          <div class="contact-field">
+            <label for="contact-name">Your name</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="80" required placeholder="Alex Morgan"/>
+          </div>
+          <div class="contact-field">
+            <label for="contact-email">Email address</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="alex@example.com"/>
+          </div>
+        </div>
+        <div class="contact-field">
+          <label for="contact-message">What would you like to discuss?</label>
+          <textarea id="contact-message" name="message" rows="5" minlength="10" maxlength="3000" required placeholder="Tell me a little about the project, role, or opportunity."></textarea>
+        </div>
+        <div class="contact-honeypot" aria-hidden="true">
+          <label for="contact-website">Leave this field empty</label>
+          <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off"/>
+        </div>
+        <div class="contact-form-footer">
+          <p id="contact-status" class="contact-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <button id="contact-submit" class="contact-submit inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-6 text-sm font-medium text-black transition hover:bg-white/85" type="submit">
+            <span class="contact-submit-label">Send message</span><span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+        <p class="text-xs leading-relaxed text-white/45 m-0">Your contact details are used to reply to this message.</p>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -1200,6 +1323,65 @@ if (mobileMenuBtn && mobileMenu) {
   window.addEventListener('resize', () => {
     if (window.innerWidth >= 768 && mobileMenuBtn.classList.contains('is-open')) {
       setMobileMenu(false);
+    }
+  });
+}
+
+// Contact form enhancement; native form submission remains available without JavaScript.
+const contactForm = document.getElementById('contact-form');
+if (contactForm) {
+  const contactStatus = document.getElementById('contact-status');
+  const contactSubmit = document.getElementById('contact-submit');
+  const contactSubmitLabel = contactSubmit && contactSubmit.querySelector('.contact-submit-label');
+  const contactQuery = new URLSearchParams(window.location.search);
+  const contactResult = contactQuery.get('contact');
+
+  if (contactStatus && contactResult === 'sent') {
+    contactStatus.textContent = 'Thanks for reaching out. I’ll be in touch soon.';
+    contactStatus.dataset.state = 'success';
+    window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+  } else if (contactStatus && contactResult === 'error') {
+    contactStatus.textContent = 'Your message couldn’t be sent. Please try again or email me directly.';
+    contactStatus.dataset.state = 'error';
+    window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+  }
+
+  contactForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (contactStatus) {
+      contactStatus.textContent = 'Sending your message…';
+      contactStatus.dataset.state = 'sending';
+    }
+    if (contactSubmit) contactSubmit.disabled = true;
+    if (contactSubmitLabel) contactSubmitLabel.textContent = 'Sending…';
+    contactForm.setAttribute('aria-busy', 'true');
+
+    try {
+      const payload = Object.fromEntries(new FormData(contactForm).entries());
+      const response = await fetch(contactForm.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) {
+        throw new Error(result.error || 'Your message couldn’t be sent. Please try again or email me directly.');
+      }
+
+      contactForm.reset();
+      if (contactStatus) {
+        contactStatus.textContent = result.message || 'Thanks for reaching out. I’ll be in touch soon.';
+        contactStatus.dataset.state = 'success';
+      }
+    } catch (error) {
+      if (contactStatus) {
+        contactStatus.textContent = error instanceof Error ? error.message : 'Your message couldn’t be sent. Please try again or email me directly.';
+        contactStatus.dataset.state = 'error';
+      }
+    } finally {
+      if (contactSubmit) contactSubmit.disabled = false;
+      if (contactSubmitLabel) contactSubmitLabel.textContent = 'Send message';
+      contactForm.removeAttribute('aria-busy');
     }
   });
 }
